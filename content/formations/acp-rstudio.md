@@ -11,9 +11,9 @@
   "image": "acp",
   "prix": 30000,
   "statutPrix": "ferme",
-  "paiement": "60 % avant le démarrage, 40 % à mi-parcours",
-  "duree": "4 semaines",
-  "seances": "12 séances (3 par semaine)",
+  "paiement": "intégralité à l'inscription",
+  "duree": "horaires calés après inscription",
+  "seances": "3 à 4 séances",
   "format": "100 % en ligne — supports à vie",
   "outils": "R et RStudio, packages FactoMineR, factoextra, ggplot2, compositions — **tous gratuits et libres**"
 }
@@ -55,7 +55,7 @@ Vous saurez réduire un tableau géochimique à deux ou trois axes qui **portent
 ## Programme
 
 
-### Semaine 1 — Les données avant les maths
+### Séance 1 — Les données avant les maths
 
 **Objectif :** ne jamais faire une ACP sur des données qu'on n'a pas regardées.
 
@@ -63,7 +63,7 @@ Prise en main de RStudio (projets, scripts, console). Import d'une base géochim
 
 **Livrable :** un jeu de données propre, documenté, prêt pour l'analyse.
 
-### Semaine 2 — L'ACP, du principe au calcul
+### Séance 2 — L'ACP, du principe au calcul
 
 **Objectif :** comprendre ce que la machine calcule, pas seulement l'appeler.
 
@@ -71,7 +71,7 @@ L'intuition géométrique : chercher la direction de plus grande variance. Centr
 
 **Livrable :** une ACP complète, avec justification écrite du nombre d'axes retenus.
 
-### Semaine 3 — Lire, interpréter, nommer
+### Séance 3 — Lire, interpréter, nommer
 
 **Objectif :** transformer des axes anonymes en processus géologiques.
 
@@ -79,7 +79,7 @@ Le cercle de corrélation : ce qu'il dit et ce qu'il ne dit pas. Contributions e
 
 **Livrable :** une planche d'interprétation annotée, prête pour un rapport.
 
-### Semaine 4 — De l'axe à la cible, et projet final
+### Séance 4 — De l'axe à la cible, et projet final
 
 **Objectif :** produire quelque chose qu'un chef de projet peut utiliser.
 
@@ -89,7 +89,7 @@ Cartographier les scores d'axes : interpolation, seuils, superposition sur le fo
 
 ## Fil rouge
 
-Une seule base géochimique d'exploration aurifère ouest-africaine, suivie de bout en bout : 800 échantillons, 41 éléments, deux lithologies. Vous la recevez brute en séance 1, avec ses valeurs manquantes et ses erreurs. Vous rendez une note de cibles en séance 12.
+Une seule base géochimique d'exploration aurifère ouest-africaine, suivie de bout en bout : 800 échantillons, 41 éléments, deux lithologies. Vous la recevez brute en séance 1, avec ses valeurs manquantes et ses erreurs. Vous rendez une note de cibles en fin de parcours.
 
 ## Preuves
 

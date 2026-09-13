@@ -83,7 +83,7 @@ test('REGLE METIER : aucun temoignage fabrique', () => {
 test('une formation a licence proprietaire le declare explicitement', () => {
   const proprietaires = [
     'isatis', 'surpac', 'vulcan', 'datamine', 'leapfrog',
-    'arcgis', 'oasis', 'erdas', 'envi',
+    'arcgis', 'oasis', 'erdas', 'envi', 'rockworks',
   ];
   for (const f of formations) {
     const concerne = proprietaires.some((p) => f.id.includes(p));
