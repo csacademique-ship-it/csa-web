@@ -144,6 +144,23 @@ Un test vérifie que Premium coûte plus cher, inclut davantage, et porte
 
 ---
 
+## Annoncer la prochaine session
+
+Dans le front matter :
+
+```json
+"prochaineSession": "2026-11-15",
+```
+
+La date s'écrit `AAAA-MM-JJ`. Le site calcule le jour de la semaine et affiche
+« dimanche 15 novembre 2026 » en haut et en bas de la fiche, ainsi que sur sa
+carte dans le catalogue. Une date impossible arrête le build.
+
+> **Le site ne retire pas une date passée tout seul.** Une fois la session
+> démarrée, supprimez la ligne ou mettez la date de la session suivante.
+
+---
+
 ## Ajouter une formation
 
 ```bash

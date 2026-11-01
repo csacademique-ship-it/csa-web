@@ -13,7 +13,8 @@
   "prixMax": 65000,
   "statutPrix": "ferme",
   "paiement": "à l'inscription, selon la formule",
-  "duree": "à votre rythme",
+  "prochaineSession": "2026-11-25",
+  "duree": "en session ou à votre rythme",
   "seances": "vidéos + accompagnement",
   "format": "100 % en ligne — accès à vie",
   "outils": "Leapfrog Geo (Seequent) — voir la note sur la licence",
@@ -163,6 +164,12 @@ Pour découvrir l'outil sans engagement, avant de passer en Premium si vous voul
 
 ## FAQ
 
+
+### En session ou à votre rythme : quelle différence ?
+
+**En session** (formule Premium), vous démarrez avec le groupe à une date fixée, accompagné par le formateur. Les jours et les horaires ne sont pas fixés à l'avance : après l'inscription, vous indiquez vos disponibilités sur un formulaire, et CSA établit le planning selon les choix des participants.
+
+**À votre rythme** (formule Classique ou Premium), vous commencez quand vous voulez, sans attendre la prochaine session.
 
 ### Quelle formule choisir ?
 

@@ -13,7 +13,7 @@ import assert from 'node:assert/strict';
 import { esc, attrs, slug, chaque } from '../src/lib/html.mjs';
 import { enligne, bloc, texteSeul } from '../src/lib/markdown.mjs';
 import { separer, sections, sousSections, puces } from '../src/lib/frontmatter.mjs';
-import { milliers, prixAffiche, prixNote, enLettres, lienWhatsApp }
+import { milliers, prixAffiche, prixNote, enLettres, lienWhatsApp, dateLongue }
   from '../src/lib/format.mjs';
 
 /* ══════════════════════════════════════════════ html ══════════ */
@@ -188,4 +188,16 @@ test('lienWhatsApp encode le message', () => {
   const url = lienWhatsApp('237672442598', 'Bonjour CSA & merci');
   assert.equal(url,
     'https://wa.me/237672442598?text=Bonjour%20CSA%20%26%20merci');
+});
+
+test('dateLongue calcule le jour de la semaine', () => {
+  assert.equal(dateLongue('2026-11-15'), 'dimanche 15 novembre 2026');
+  assert.equal(dateLongue('2026-11-25'), 'mercredi 25 novembre 2026');
+  assert.equal(dateLongue('2026-11-01'), 'dimanche 1er novembre 2026');
+});
+
+test('dateLongue refuse une date inexistante ou mal ecrite', () => {
+  assert.equal(dateLongue('2026-11-31'), null);
+  assert.equal(dateLongue('15 novembre 2026'), null);
+  assert.equal(dateLongue(''), null);
 });

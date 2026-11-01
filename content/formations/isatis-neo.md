@@ -12,6 +12,7 @@
   "prix": 150000,
   "statutPrix": "ferme",
   "paiement": "60 % avant le démarrage, 40 % à mi-parcours",
+  "prochaineSession": "2026-11-25",
   "duree": "4 semaines",
   "seances": "12 séances",
   "format": "100 % en ligne",

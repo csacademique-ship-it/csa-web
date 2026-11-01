@@ -2,7 +2,7 @@
 
 import { esc, chaque, slug } from '../lib/html.mjs';
 import { bloc, enligne } from '../lib/markdown.mjs';
-import { prixAffiche, prixNote, milliers } from '../lib/format.mjs';
+import { prixAffiche, prixNote, milliers, dateLongue } from '../lib/format.mjs';
 import { visuel } from './image.mjs';
 
 /** Etiquettes d'une formation : nouveaute, mise en avant, format, categorie. */
@@ -33,7 +33,8 @@ export function carteFormation(f, prefixe = '') {
           <p class="resume">${enligne(f.resume)}</p>
           <div class="meta">
             <span>${esc(f.duree)}</span>
-            <span>${esc(f.seances)}</span>
+            <span>${esc(f.seances)}</span>${f.prochaineSession ? `
+            <span><strong>Prochaine session&nbsp;: ${esc(dateLongue(f.prochaineSession))}</strong></span>` : ''}
           </div>
           <div class="prix">${esc(prixAffiche(f))}
             <br><small>${esc(prixNote(f))}</small></div>

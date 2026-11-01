@@ -11,6 +11,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { separer, sections, sousSections, puces } from './frontmatter.mjs';
 import { RACINE } from './chemins.mjs';
+import { dateLongue } from './format.mjs';
 
 const CONTENU = join(RACINE, 'content');
 
@@ -86,6 +87,13 @@ function validerFormation(f, chemin) {
         }
       });
     }
+  }
+
+  if (f.prochaineSession !== undefined && !dateLongue(f.prochaineSession)) {
+    erreurs.push(
+      `prochaineSession « ${f.prochaineSession} » invalide : ` +
+      'une date existante au format AAAA-MM-JJ est attendue',
+    );
   }
 
   for (const s of SECTIONS_REQUISES) {

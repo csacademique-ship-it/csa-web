@@ -4,18 +4,19 @@
   "nom": "Traitement et interprétation des données aéromagnétiques sous Oasis Montaj",
   "nomCourt": "Aéromagnétisme — Oasis Montaj",
   "categorie": "Géophysique",
-  "resume": "Exploiter un levé aéromagnétique national — une donnée déjà payée qui ne demande aucun nouveau forage.",
-  "accroche": "Votre pays possède déjà un levé aéromagnétique. Qui sait l'exploiter ?",
+  "resume": "Un levé aéromagnétique complet traité dans Oasis montaj, en 12 modules : de la grille brute au modèle géologique.",
+  "accroche": "De la grille brute au modèle géologique.",
   "phare": false,
   "nouveau": true,
   "image": "magnetique",
   "prix": 175000,
-  "statutPrix": "propose",
-  "paiement": "60 % avant le démarrage, 40 % à mi-parcours",
+  "statutPrix": "ferme",
+  "paiement": "paiement en deux fois possible : 60 % avant le démarrage, 40 % à mi-parcours",
+  "prochaineSession": "2026-11-15",
   "duree": "5 semaines",
   "seances": "15 séances",
-  "format": "100 % en ligne, avec manipulation guidée",
-  "outils": "Oasis Montaj (Seequent), extension GM-SYS, Google Earth Pro, QGIS"
+  "format": "100 % en ligne, séances en direct et vidéos des séances",
+  "outils": "Oasis montaj (Seequent) · ArcGIS pour les linéaments"
 }
 ---
 
@@ -25,11 +26,11 @@ Une carte d'anomalies magnétiques n'est pas une carte géologique. Entre les de
 
 ## Promesse
 
-Maîtriser la chaîne complète, et surtout **savoir ce que chaque filtre fait vraiment au signal** — donc quand il ne faut pas s'y fier.
+Traiter un levé aéromagnétique complet, **de la grille brute au modèle géologique**, et savoir ce que chaque filtre fait vraiment au signal — donc quand il ne faut pas s'y fier.
 
 ## Licence
 
-Oasis Montaj est un logiciel propriétaire de Seequent et **CSA ne fournit pas de licence**. Le cas le plus fréquent et le plus simple : vous suivez sur le poste de votre employeur. Il existe aussi des licences académiques. La version Viewer gratuite ne couvre **ni** le traitement avancé **ni** GM-SYS — dans ce cas, nous vous le disons franchement, la formation ne vous apportera qu'une valeur partielle.
+Oasis Montaj est un logiciel propriétaire de Seequent et **CSA ne fournit pas de licence**. Le cas le plus fréquent et le plus simple : vous suivez sur le poste de votre employeur. Il existe aussi des licences académiques. La version Viewer gratuite ne permet pas les traitements — dans ce cas, nous vous le disons franchement, la formation ne vous apporterait qu'une valeur partielle. **Parlons-en avant tout paiement.**
 
 ## Public
 
@@ -38,82 +39,88 @@ Oasis Montaj est un logiciel propriétaire de Seequent et **CSA ne fournit pas d
 - **Services géologiques nationaux**
 - Compagnies minières et juniors d'exploration
 - Bureaux d'études et consultants
-- Doctorants en géophysique appliquée
+- Étudiants de master et doctorants en géosciences
 
 ## Prérequis
 
 - Notions de géologie structurale : failles, plis, socle, couverture
-- Notions de base sur les méthodes potentielles
+- Notions de base sur les méthodes potentielles — les fondamentaux sont repris
 - Aisance générale sous Windows — aucune programmation requise
-- Ordinateur sous **Windows** (Oasis Montaj n'existe ni sous macOS ni sous Linux)
+- Ordinateur sous **Windows** (Oasis Montaj n'existe ni sous macOS ni sous Linux), 8 Go de RAM
 
 ## Acquis
 
-- Importer, niveler et mettre en grille un levé aéromagnétique
-- Valider la géométrie d'un réseau de lignes de vol sous Google Earth Pro
-- Séparer les composantes régionale et résiduelle en justifiant le niveau retenu
-- Appliquer la réduction au pôle en connaissant ses limites aux basses latitudes
-- Comparer HGM, AS, TDR et FVD et choisir le filtre adapté
-- Produire une carte structurale et une carte de densité de linéaments
+- Importer un levé, choisir le bon système de coordonnées et mettre les données en grille
+- Calculer le champ de référence IGRF et le champ d'anomalie, sans les deux erreurs de réglage classiques
+- Habiller une carte prête à diffuser : cadre, coordonnées, échelle, légende
+- Appliquer la réduction à l'équateur magnétique et savoir pourquoi, à basse latitude
+- Séparer régional et résiduel par prolongement vers le haut, en justifiant le niveau retenu
+- Comparer dérivées, gradient horizontal total, signal analytique et dérivée de tilt
+- Extraire les linéaments et les confronter à la carte géologique sous SIG
 - Estimer la profondeur des sources par déconvolution d'Euler et par SPI
-- Modéliser un profil en 2D sous GM-SYS
-- Rédiger une interprétation géologique défendable
+- Croiser toutes les cartes pour construire un schéma géologique et retenir des zones cibles
 
 ## Programme
 
+### Partie 1 — Les données et la grille (modules 01 à 04)
 
-### Semaine 1 — Les données et leur mise en grille
+**01** Préparer et importer les données de vol · **02** Coordonnées (WGS 84, UTM) et mise en grille par courbure minimale · **03** Correction IGRF et champ d'anomalie · **04** Habiller et mettre en page une carte.
 
-Principes de la prospection magnétique · IGRF et corrections · structure d'un levé : lignes de vol, lignes de contrôle, altitude · importation · **mise en grille** : krigeage, courbure minimale · micro-nivellement.
+### Partie 2 — Transformer le champ (modules 05 à 07)
 
-### Semaine 2 — Valider avant d'interpréter
+**05** Réduction à l'équateur magnétique — pourquoi pas la réduction au pôle à basse latitude · **06** Prolongement vers le haut, de 1 000 à 4 000 m, et comment vérifier qu'un filtre a bien agi · **07** Séparation régional / résiduel.
 
-**Validation du réseau de lignes de vol sous Google Earth Pro** — la vérification que presque personne ne fait, et qui révèle les décalages de navigation · contrôle de cohérence des grilles · détection des artefacts.
+### Partie 3 — Détecter les contacts (modules 08 et 09)
 
-### Semaine 3 — Séparer et transformer
+**08** Dérivées horizontales et verticale, gradient horizontal total · **09** Amplitude du signal analytique et dérivée de tilt.
 
-**Séparation régional / résiduel** et comment choisir le bon niveau plutôt que celui qui « fait joli » · **réduction au pôle** : principe, mise en œuvre, limites aux basses latitudes magnétiques — cas critique en Afrique équatoriale · prolongements.
+### Partie 4 — Structures et profondeurs (modules 10 et 11)
 
-### Semaine 4 — Détecter les contours structuraux
+**10** Extraction des linéaments : export GeoTIFF, numérisation sous ArcGIS, superposition à la carte géologique · **11** Profondeur des sources : déconvolution d'Euler 3D (indice structural, fenêtre) et Source Parameter Imaging.
 
-Les quatre transformées comparées sur le même jeu : **HGM** (gradient horizontal), **AS** (signal analytique), **TDR** (dérivée d'inclinaison), **FVD** (première dérivée verticale) · extraction des linéaments · cartes structurales et de densité · rosaces directionnelles.
+### Partie 5 — Interpréter (module 12)
 
-### Semaine 5 — Profondeur des sources et modélisation
-
-**Déconvolution d'Euler** : indice structural, fenêtre, tolérance et lecture critique des solutions · **Source Parameter Imaging** · cartes de profondeur du socle · **modélisation 2D sous GM-SYS** · introduction à l'inversion 3D.
+**12** Lire et croiser toutes les cartes, construire le schéma géologique, retenir les zones cibles.
 
 ## Fil rouge
 
-Interprétation complète d'un secteur : carte structurale, carte de profondeur du socle, au moins un profil modélisé sous GM-SYS, et une note d'interprétation argumentée. Les apprenants disposant des données de leur propre zone sont encouragés à les utiliser.
+Un **levé d'école de 20 541 mesures sur 30 × 30 km**, construit sur le secteur de Nanga-Eboko avec les paramètres du levé national de 1970 (lignes de vol espacées de 750 m, vol à 235 m). Il est traité du début à la fin, jusqu'à la carte des zones cibles. Les apprenants disposant des données de leur propre zone sont encouragés à les utiliser.
 
 ## Preuves
 
-
 ### Une compétence rare, sur une donnée déjà disponible
 
-Les levés aéromagnétiques nationaux existent dans la plupart des pays d'Afrique de l'Ouest et Centrale. Ils sont souvent sous-exploités faute de compétences internes. C'est un gisement de valeur qui ne demande aucun nouvel investissement de terrain.
+Les levés aéromagnétiques nationaux existent dans la plupart des pays d'Afrique de l'Ouest et centrale. Ils sont souvent sous-exploités faute de compétences internes. C'est un gisement de valeur qui ne demande aucun nouvel investissement de terrain.
+
+### Un levé à vérité connue
+
+Le levé d'école est simulé : la position et la profondeur de chaque source magnétique sont connues. Vous interprétez, puis vous comparez à la réponse — ce qu'aucun levé réel ne permet.
 
 ### La formation insiste sur les artefacts
 
-Réduction au pôle aux basses latitudes, choix du niveau de séparation, lecture critique des solutions d'Euler : ce sont les trois endroits où l'on fabrique des structures imaginaires. Ils sont traités comme tels.
+Réduction à basse latitude, choix du niveau de séparation, lecture critique des solutions d'Euler : ce sont les endroits où l'on fabrique des structures imaginaires. Ils sont traités comme tels.
 
 ## Différenciateurs
 
-- **Une validation que personne n'enseigne** — le contrôle des lignes de vol sous Google Earth Pro prend une heure et évite des mois d'interprétation sur des données mal positionnées
+- **Vérité connue** — vous savez si votre interprétation est juste
+- **Une chaîne complète** — un seul levé, de la grille brute au modèle géologique
 - **En français** — la documentation Oasis Montaj est anglophone
-- **Format intra-institution** recommandé pour les services géologiques
+- **Format intra-institution** possible pour les services géologiques
 
 ## FAQ
 
-
 ### Je n'ai pas de licence Oasis Montaj. Puis-je suivre ?
 
-Parlons-en avant l'inscription. Si vous n'avez aucun accès au logiciel, nous vous le dirons franchement : la formation ne vous apportera qu'une valeur partielle. Nous préférons perdre une inscription plutôt que vous laisser payer pour quelque chose que vous ne pourrez pas pratiquer.
+Parlons-en avant l'inscription. Si vous n'avez aucun accès au logiciel, nous vous le dirons franchement : la formation ne vous apporterait qu'une valeur partielle. Nous préférons perdre une inscription plutôt que vous laisser payer pour quelque chose que vous ne pourrez pas pratiquer.
+
+### Puis-je payer en deux fois ?
+
+Oui : 60 % avant le démarrage, 40 % à mi-parcours, au tarif de 175 000 FCFA.
 
 ### Faut-il être géophysicien ?
 
-Non. Des notions de géologie structurale et de méthodes potentielles suffisent — les fondamentaux sont repris en semaine 1.
+Non. Des notions de géologie structurale et de méthodes potentielles suffisent — les fondamentaux sont repris.
 
 ### Peut-on organiser une session pour notre service ?
 
-Oui, et c'est le format que nous recommandons. Session dédiée pour un groupe de 6 à 12 personnes, tarif de groupe sur devis.
+Oui, et c'est le format que nous recommandons pour les services géologiques. Session dédiée pour un groupe de 6 à 12 personnes, tarif de groupe sur devis.

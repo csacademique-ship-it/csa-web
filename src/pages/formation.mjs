@@ -2,7 +2,7 @@
 
 import { esc, chaque } from '../lib/html.mjs';
 import { bloc, enligne, texteSeul } from '../lib/markdown.mjs';
-import { prixAffiche, prixNote, lienWhatsApp } from '../lib/format.mjs';
+import { prixAffiche, prixNote, lienWhatsApp, dateLongue } from '../lib/format.mjs';
 import { page } from '../components/layout.mjs';
 import { visuel } from '../components/image.mjs';
 import {
@@ -42,6 +42,7 @@ export function pageFormation(f, contenu) {
   const { site, temoignages: avis } = contenu;
   const prix = prixAffiche(f);
   const note = prixNote(f);
+  const session = f.prochaineSession ? dateLongue(f.prochaineSession) : '';
   const wa = lienWhatsApp(
     site.whatsapp,
     `Bonjour CSA, je souhaite des informations sur la formation « ${f.nomCourt} ».`,
@@ -76,7 +77,8 @@ export function pageFormation(f, contenu) {
         </div>
         ${visuel(f, '../', { classe: 'visuel visuel-hero', priorite: true })}
       </div>
-      <dl class="chiffres">
+      <dl class="chiffres">${session ? `
+        <div><dt>prochaine session</dt><dd>${esc(session)}</dd></div>` : ''}
         <div><dt>durée</dt><dd>${esc(f.duree)}</dd></div>
         <div><dt>volume</dt><dd>${esc(f.seances)}</dd></div>
         <div><dt>${esc(note)}</dt><dd>${esc(prix)}</dd></div>
@@ -176,7 +178,8 @@ export function pageFormation(f, contenu) {
   <section class="cta-final">
     <div class="conteneur">
       <h2>${enligne(f.accroche)}</h2>
-      <p>${esc(f.duree)} · ${esc(f.seances)} · ${esc(f.format)}<br>
+      <p>${session ? `Prochaine session&nbsp;: ${esc(session)}<br>
+        ` : ''}${esc(f.duree)} · ${esc(f.seances)} · ${esc(f.format)}<br>
         <strong class="cta-prix">${esc(prix)}</strong>
         ${note ? `— ${esc(note)}` : ''}</p>
       <div class="cta-actions">

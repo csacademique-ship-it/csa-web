@@ -84,3 +84,24 @@ export function enLettres(n, majuscule = false) {
 export function aujourdhui() {
   return new Date().toISOString().slice(0, 10);
 }
+
+const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi',
+  'samedi'];
+
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet',
+  'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+
+/**
+ * "2026-11-15" -> "dimanche 15 novembre 2026".
+ * Le jour de la semaine est calcule, jamais saisi : une fiche ne peut pas
+ * annoncer un dimanche qui tombe un lundi.
+ * Renvoie null si le format est faux ou si la date n'existe pas.
+ */
+export function dateLongue(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) return null;
+  const [annee, mois, jour] = m.slice(1).map(Number);
+  const d = new Date(Date.UTC(annee, mois - 1, jour));
+  if (d.getUTCMonth() !== mois - 1 || d.getUTCDate() !== jour) return null;
+  return `${JOURS[d.getUTCDay()]} ${jour === 1 ? '1er' : jour} ${MOIS[mois - 1]} ${annee}`;
+}
