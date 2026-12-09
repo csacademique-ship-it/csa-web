@@ -7,6 +7,7 @@ import { lienWhatsApp } from '../lib/format.mjs';
 const NAV = [
   ['index.html', 'Accueil', 'accueil'],
   ['formations.html', 'Formations', 'formations'],
+  ['guides.html', 'Guides', 'guides'],
   ['services.html', 'Services', 'services'],
   ['a-propos.html', 'À propos', 'a-propos'],
   ['inscription.html', "Je m'inscris", 'inscription'],
@@ -61,6 +62,7 @@ function pied(prefixe, site, formations) {
           <ul>
             ${phares}
             <li><a href="${prefixe}formations.html">Voir tout le catalogue</a></li>
+            <li><a href="${prefixe}guides.html">Guides pratiques en PDF</a></li>
           </ul>
         </div>
         <div>

@@ -14,7 +14,7 @@ import { chargerContenu } from '../src/lib/content.mjs';
 import { prixAffiche } from '../src/lib/format.mjs';
 
 const contenu = chargerContenu();
-const { site, formations, references, temoignages } = contenu;
+const { site, formations, references, temoignages, guides, avisGuides } = contenu;
 
 test('le contenu se charge et contient des formations', () => {
   assert.ok(formations.length >= 1);
@@ -115,4 +115,41 @@ test('les formules Classique / Premium sont coherentes', () => {
 test('le numero WhatsApp et l e-mail sont renseignes', () => {
   assert.match(site.whatsapp, /^\d{8,15}$/);
   assert.match(site.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/);
+});
+
+/* ══════════════════════════════════════════ guides pratiques ══ */
+
+test('chaque guide pointe vers la boutique avec un prix en nombre', () => {
+  for (const g of guides) {
+    assert.match(g.lien, /^https:\/\/yazrojes\.mychariow\.shop\/prd_[a-z0-9]+$/,
+                 `${g.id} : lien de boutique inattendu`);
+    assert.ok(Number.isInteger(g.prix) && g.prix > 0,
+              `${g.id} : le prix doit etre le montant entier de la boutique`);
+  }
+});
+
+test('REGLE METIER : un avis de lecteur ne nomme personne', () => {
+  // Pays et profil seulement : le depot est public. Aucun champ de
+  // personne, aucune adresse ni aucun numero glisse dans le texte.
+  const admis = new Set(['texte', 'guides', 'pays', 'codePays', 'profil',
+    'date', 'source', 'auteur', 'role', 'initiales']);
+  for (const a of avisGuides) {
+    for (const cle of Object.keys(a)) {
+      assert.ok(admis.has(cle), `avis : champ « ${cle} » interdit`);
+    }
+    assert.doesNotMatch(a.texte, /@|\d{6,}/,
+                        'avis : une adresse ou un numero dans le texte');
+    assert.equal(a.auteur, a.pays, 'avis : le nom affiche doit etre le pays');
+    assert.equal(a.initiales, a.codePays,
+                 'avis : la pastille doit porter le code du pays');
+  }
+});
+
+test('chaque avis renvoie a un guide existant et dit d ou il vient', () => {
+  const ids = new Set(guides.map((g) => g.id));
+  for (const a of avisGuides) {
+    assert.ok(a.guides.every((id) => ids.has(id)), `avis : guide inconnu`);
+    assert.ok(['e-mail', 'boutique', 'whatsapp'].includes(a.source),
+              'avis : source inconnue');
+  }
 });

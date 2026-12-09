@@ -4,7 +4,9 @@ import { esc, chaque } from '../lib/html.mjs';
 import { enligne } from '../lib/markdown.mjs';
 import { lienWhatsApp, enLettres } from '../lib/format.mjs';
 import { page } from '../components/layout.mjs';
-import { carteFormation, temoignages, filAriane } from '../components/blocs.mjs';
+import {
+  carteFormation, carteGuide, temoignages, filAriane,
+} from '../components/blocs.mjs';
 import { sectionGalerie, photoMarque } from '../components/galerie.mjs';
 
 /* ══════════════════════════════════════════════════════════════════
@@ -58,9 +60,35 @@ function schemaOrganisation(site, nbFormations) {
 }
 
 export function pageAccueil(contenu) {
-  const { site, formations, temoignages: avis, references } = contenu;
+  const {
+    site, formations, temoignages: avis, references, guides, avisGuides,
+  } = contenu;
   const n = formations.length;
   const ouverture = photoMarque('hero-accueil.webp');
+
+  const sectionGuides = guides.length ? `
+  <section class="section section-bleue">
+    <div class="conteneur">
+      <p class="surtitre">Guides pratiques</p>
+      <h2 class="section-titre">Apprenez seul, à votre rythme</h2>
+      <p class="section-intro">Nos formations, écran par écran, en PDF&nbsp;:
+        chaque fenêtre, chaque paramètre, chaque contrôle, sur un projet
+        complet.</p>
+      <div class="grille grille-3">${chaque(guides, (g) => carteGuide(g))}</div>
+      <p class="section-suite">
+        <a href="guides.html" class="btn btn-secondaire">
+          Voir les guides et les avis des lecteurs</a></p>
+    </div>
+  </section>` : '';
+
+  // Tant qu'aucun apprenant n'a donne de temoignage sur une formation, la
+  // place revient aux avis des lecteurs des guides, presentes comme tels.
+  const sectionAvis = (!avis.length && avisGuides.length)
+    ? temoignages(avisGuides.slice(0, 3), "Ce qu'en disent les lecteurs de nos guides", {
+      suite: `
+      <p class="section-suite"><a href="guides.html#avis">Lire tous les avis</a></p>`,
+    })
+    : temoignages(avis);
 
   const chiffres = chaque(site.chiffres, (c) => `
         <div>
@@ -145,6 +173,7 @@ export function pageAccueil(contenu) {
           Voir les ${enLettres(n)} formations</a></p>
     </div>
   </section>
+${sectionGuides}
 
   <section class="section">
     <div class="conteneur">
@@ -187,7 +216,7 @@ export function pageAccueil(contenu) {
     </div>
   </section>
 
-  ${temoignages(avis)}
+  ${sectionAvis}
 
   <section class="cta-final">
     <div class="conteneur">

@@ -129,8 +129,12 @@ export function video(f) {
 /**
  * Temoignages. Tant qu'aucun n'est collecte, un emplacement visible est
  * affiche — on ne fabrique jamais un avis.
+ *
+ * Options : `id` (ancre de la section), `intro` (HTML deja echappe, sous le
+ * titre), `suite` (HTML deja echappe, sous les cartes).
  */
-export function temoignages(liste, titre = "Ils l'ont suivie") {
+export function temoignages(liste, titre = "Ils l'ont suivie", options = {}) {
+  const { id = '', intro = '', suite = '' } = options;
   if (!liste?.length) {
     return `
   <section class="section section-pale">
@@ -159,13 +163,34 @@ export function temoignages(liste, titre = "Ils l'ont suivie") {
       </figure>`);
 
   return `
-  <section class="section section-pale">
+  <section class="section section-pale"${id ? ` id="${esc(id)}"` : ''}>
     <div class="conteneur">
       <p class="surtitre">Témoignages</p>
-      <h2 class="section-titre">${esc(titre)}</h2>
-      <div class="grille grille-3">${cartes}</div>
+      <h2 class="section-titre">${esc(titre)}</h2>${intro ? `
+      <p class="section-intro">${intro}</p>` : ''}
+      <div class="grille grille-3">${cartes}</div>${suite}
     </div>
   </section>`;
+}
+
+/**
+ * Carte compacte d'un guide pratique (accueil) : couverture, prix, achat.
+ * Le detail du guide est sur guides.html, a l'ancre de son identifiant.
+ */
+export function carteGuide(g, prefixe = '') {
+  const fiche = `${prefixe}guides.html#${esc(g.id)}`;
+  return `
+      <article class="carte carte-guide">
+        <a class="guide-couverture" href="${fiche}" tabindex="-1" aria-hidden="true">
+          <img src="${prefixe}images/guides/${esc(g.couverture)}" alt=""
+               width="600" height="848" loading="lazy" decoding="async">
+        </a>
+        <h3><a href="${fiche}">${esc(g.nomCourt)}</a></h3>
+        <p class="carte-meta">${esc(g.logiciel)} · ${esc(g.pages)} pages</p>
+        <p class="guide-prix">${milliers(g.prix)} FCFA</p>
+        <a href="${esc(g.lien)}" class="btn btn-primaire btn-bloc"
+           target="_blank" rel="noopener">Acheter le guide</a>
+      </article>`;
 }
 
 /** Fil d'Ariane. `chemin` = [[libelle, url] | [libelle]] */

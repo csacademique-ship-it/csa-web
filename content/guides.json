@@ -1,0 +1,140 @@
+{
+  "_lisezMoi": [
+    "Guides pratiques vendus sur la boutique CSA SkillStore (Chariow), et avis de leurs lecteurs.",
+    "Un avis est recopie mot pour mot, fautes de frappe comprises. On peut le couper, jamais le reformuler.",
+    "LE DEPOT EST PUBLIC : jamais de nom, d'e-mail ni de numero de lecteur ici. Pays et profil seulement.",
+    "Qui a ecrit quel avis : dans le dossier interne de CSA (Strategie_Marketing/Temoignages_Guides_*.md).",
+    "Le prix d'un guide est celui de la boutique : le changer ici le jour ou il change sur Chariow."
+  ],
+  "guides": [
+    {
+      "id": "datamine",
+      "court": "Datamine",
+      "nom": "Guide pratique de la modélisation géologique et de l'estimation des ressources sur Datamine 3",
+      "nomCourt": "Guide pratique Datamine",
+      "logiciel": "Datamine Studio RM 3.0",
+      "projet": "Projet-école KOMBA : un gisement de fer à deux domaines, construit pour l'enseignement.",
+      "accroche": "De la base de sondages à la classification des ressources, pas à pas, sur un projet complet.",
+      "auteur": "Ing. NGUEYAP AMBANI Augustin Serge",
+      "pages": 112,
+      "modules": 13,
+      "captures": 89,
+      "prix": 1999,
+      "lien": "https://yazrojes.mychariow.shop/prd_he4e4u7f",
+      "couverture": "guide-datamine.webp",
+      "formation": "datamine-rm",
+      "contenu": [
+        "13 modules : de la base de sondages au krigeage, à la classification des ressources et à la courbe teneur-tonnage",
+        "89 captures du logiciel, annotées et numérotées, et 10 schémas explicatifs",
+        "Des tableaux « paramètre — valeur — pourquoi » pour chaque réglage",
+        "Les valeurs de contrôle à retrouver à chaque étape, et les pièges fréquents"
+      ],
+      "donnees": "Les données d'exercice du projet KOMBA sont offertes avec le guide : demandez-les sur WhatsApp après l'achat.",
+      "messageDonnees": "DONNÉES - Bonjour CSA, j'ai acheté le Guide pratique Datamine et je souhaite recevoir les données d'exercice KOMBA."
+    },
+    {
+      "id": "leapfrog",
+      "court": "Leapfrog",
+      "nom": "Guide pratique de la modélisation géologique et de l'estimation des ressources sur Leapfrog Geo et Leapfrog Edge",
+      "nomCourt": "Guide pratique Leapfrog Geo et Edge",
+      "logiciel": "Leapfrog Geo 2026.1 et Leapfrog Edge",
+      "projet": "Projet-école KELORO : un gisement d'or filonien sous couverture latéritique, construit pour l'enseignement.",
+      "accroche": "De la base de sondages au rapport de ressources classé, pas à pas, sur un projet complet.",
+      "auteur": "Ing. NGUEYAP AMBANI Augustin Serge",
+      "pages": 112,
+      "modules": 17,
+      "captures": 77,
+      "prix": 3300,
+      "lien": "https://yazrojes.mychariow.shop/prd_aqvhqm4h",
+      "couverture": "guide-leapfrog.webp",
+      "formation": "leapfrog-geo",
+      "contenu": [
+        "17 modules : de la base de données au modèle géologique (altération, failles, filons), puis variographie, krigeage, modèle de blocs et rapport de ressources classé",
+        "77 captures du logiciel, annotées et numérotées, et 9 schémas explicatifs",
+        "Des tableaux « paramètre — valeur — pourquoi » pour chaque réglage",
+        "Les valeurs de contrôle à retrouver à chaque étape, et les pièges fréquents"
+      ],
+      "donnees": "Les données du projet KELORO ne sont pas livrées avec le guide : elles font partie de la formation vidéo accompagnée. La méthode s'applique à vos propres données."
+    },
+    {
+      "id": "oasis-montaj",
+      "court": "Oasis Montaj",
+      "nom": "Guide pratique du traitement et de l'interprétation des données aéromagnétiques sous Oasis Montaj",
+      "nomCourt": "Guide pratique Oasis Montaj",
+      "logiciel": "Oasis montaj — aéromagnétisme",
+      "projet": "Levé d'école de Nanga-Eboko (Cameroun) : un levé simulé, construit pour l'enseignement.",
+      "accroche": "De la grille brute aux cibles de prospection, pas à pas, sur un levé aéromagnétique complet.",
+      "auteur": "Ing. BEKONO MVINDI Ronald Wilfried",
+      "pages": 119,
+      "modules": 13,
+      "captures": 85,
+      "prix": 5500,
+      "lien": "https://yazrojes.mychariow.shop/prd_rcvkfsx9",
+      "couverture": "guide-oasis-montaj.webp",
+      "formation": "aeromagnetisme-oasis-montaj",
+      "contenu": [
+        "13 modules : des données de vol à la carte d'anomalie, les filtres (réduction à l'équateur, prolongements, résiduel, dérivées, signal analytique), puis l'interprétation et les cibles",
+        "85 captures du logiciel, annotées et numérotées",
+        "Des tableaux « paramètre — valeur — pourquoi », et la lecture commentée de chaque carte",
+        "Le récapitulatif de tous les paramètres et un glossaire français–anglais"
+      ],
+      "donnees": "Les données du levé d'école sont fournies avec la formation vidéo, pas avec le guide. La méthode s'applique à vos propres levés."
+    }
+  ],
+  "avis": [
+    {
+      "texte": "Le guide pratique de Datamine et Leapforg est impeccable",
+      "guides": ["datamine", "leapfrog"],
+      "pays": "Cameroun",
+      "codePays": "CM",
+      "profil": "Ingénieur",
+      "date": "2026-11-23",
+      "source": "e-mail"
+    },
+    {
+      "texte": "J'ai vraiment apprécié le contenu et les détails fournis",
+      "guides": ["leapfrog"],
+      "pays": "Guinée",
+      "codePays": "GN",
+      "profil": "",
+      "date": "2026-11-25",
+      "source": "e-mail"
+    },
+    {
+      "texte": "C'est un très bon document",
+      "guides": ["datamine"],
+      "pays": "Guinée",
+      "codePays": "GN",
+      "profil": "Géologue",
+      "date": "2026-11-23",
+      "source": "e-mail"
+    },
+    {
+      "texte": "Merci pour le guide, il est très intéressant.",
+      "guides": ["datamine"],
+      "pays": "Gabon",
+      "codePays": "GA",
+      "profil": "Géologue",
+      "date": "2026-11-22",
+      "source": "boutique"
+    },
+    {
+      "texte": "Le guide est bon je suis entrain de le parcourir en l'entraînant avec les données komba.",
+      "guides": ["datamine"],
+      "pays": "RD Congo",
+      "codePays": "CD",
+      "profil": "Géologue",
+      "date": "2026-11-24",
+      "source": "e-mail"
+    },
+    {
+      "texte": "Bien sûr satisfait",
+      "guides": ["leapfrog"],
+      "pays": "Guinée",
+      "codePays": "GN",
+      "profil": "",
+      "date": "2026-11-23",
+      "source": "e-mail"
+    }
+  ]
+}

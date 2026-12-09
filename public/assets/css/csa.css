@@ -526,6 +526,69 @@ code {
 
 .note-outils { font-size: .94rem; color: var(--gris); }
 
+/* ── 11 bis. Guides pratiques ────────────────────────────────────── */
+/* Couvertures au format A4 (600 x 848), page guides.html et accueil. */
+.guides-liste { display: grid; gap: 34px; }
+.guide {
+  display: grid;
+  grid-template-columns: minmax(170px, 250px) 1fr;
+  gap: 36px;
+  align-items: start;
+  padding: 30px;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  scroll-margin-top: 90px;
+}
+.guide-couverture {
+  display: block;
+  line-height: 0;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: var(--ombre-forte);
+  background: var(--blanc);
+}
+.guide-couverture img { display: block; width: 100%; height: auto; }
+.guide h2 { margin-bottom: .25em; color: var(--bleu-fonce); }
+.guide-titre-long { font-size: .94rem; color: var(--gris); }
+.guide-accroche { font-size: 1.06rem; color: var(--texte-doux); }
+.guide-meta { font-size: .92rem; color: var(--gris); }
+.guide-achat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--bordure);
+}
+.guide-prix {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--bleu-fonce);
+}
+.guide-prix small { display: block; font-size: .76rem; font-weight: 600; color: var(--gris); }
+.guide-apercu { margin: 12px 0 0; font-size: .92rem; color: var(--gris); }
+.guide-donnees { margin-top: 20px; }
+.guide-suite { margin: 18px 0 0; font-size: .95rem; }
+
+.carte-guide { display: flex; flex-direction: column; text-align: center; }
+.carte-guide .guide-couverture { width: 100%; max-width: 180px; margin: 0 auto 18px; }
+.carte-guide h3 { font-size: 1.06rem; margin-bottom: .3em; }
+.carte-guide h3 a { color: var(--noir); text-decoration: none; }
+.carte-guide h3 a:hover { color: var(--bleu-fonce); }
+.carte-guide .guide-prix { font-size: 1.3rem; margin: 2px 0 16px; }
+.carte-guide .btn { margin-top: auto; }
+
+@media (max-width: 700px) {
+  .guide { grid-template-columns: 1fr; gap: 22px; padding: 22px; }
+  .guide > .guide-couverture { max-width: 220px; margin: 0 auto; }
+}
+
 /* appel a l'action final */
 .cta-final {
   padding: 70px 0;
@@ -731,6 +794,14 @@ code {
 @media (max-width: 900px) {
   .hero-duo { grid-template-columns: 1fr; gap: 28px; }
   .visuel-hero { max-width: 560px; margin: 0 auto; }
+}
+
+/* Six entrees de menu : entre le menu burger et les grands ecrans, on
+   resserre pour que l'en-tete tienne sur une ligne. */
+@media (min-width: 781px) and (max-width: 1080px) {
+  .nav ul { gap: 2px; }
+  .nav-lien { padding: 8px 9px; font-size: .9rem; }
+  .logo-texte small { display: none; }
 }
 
 @media (max-width: 780px) {

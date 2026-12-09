@@ -10,7 +10,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { separer, sections, sousSections, puces } from './frontmatter.mjs';
-import { RACINE } from './chemins.mjs';
+import { RACINE, PUBLIC } from './chemins.mjs';
 import { dateLongue } from './format.mjs';
 
 const CONTENU = join(RACINE, 'content');
@@ -152,10 +152,97 @@ function chargerFormation(fichier) {
   return f;
 }
 
+/* ── Guides pratiques et avis de leurs lecteurs ─────────────────── */
+
+const CHAMPS_GUIDE = [
+  'id', 'court', 'nom', 'nomCourt', 'logiciel', 'accroche', 'auteur', 'lien',
+  'couverture',
+];
+
+/**
+ * Seuls ces champs sont admis dans un avis. Le depot est public : un champ
+ * « nom », « email » ou « telephone » ferait echouer le build plutot que
+ * d'exposer un lecteur.
+ */
+const CHAMPS_AVIS = new Set([
+  'texte', 'guides', 'pays', 'codePays', 'profil', 'date', 'source',
+]);
+const SOURCES_AVIS = new Set(['e-mail', 'boutique', 'whatsapp']);
+
+function validerGuides(donnees) {
+  const erreurs = [];
+  const ids = new Set();
+
+  (donnees.guides || []).forEach((g, i) => {
+    const ref = `guides[${i}]${g.id ? ` (${g.id})` : ''}`;
+    for (const champ of CHAMPS_GUIDE) {
+      if (!g[champ]) erreurs.push(`${ref} : champ requis manquant « ${champ} »`);
+    }
+    if (g.id && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(g.id)) {
+      erreurs.push(`${ref} : identifiant mal forme`);
+    }
+    if (ids.has(g.id)) erreurs.push(`${ref} : identifiant en double`);
+    ids.add(g.id);
+    if (!Number.isFinite(g.prix) || g.prix <= 0) {
+      erreurs.push(`${ref} : « prix » doit etre le montant de la boutique, en nombre`);
+    }
+    if (!Number.isFinite(g.pages)) erreurs.push(`${ref} : « pages » doit etre un nombre`);
+    if (g.lien && !/^https:\/\//.test(g.lien)) {
+      erreurs.push(`${ref} : « lien » doit commencer par https://`);
+    }
+    if (g.couverture && !existsSync(join(PUBLIC, 'images', 'guides', g.couverture))) {
+      erreurs.push(`${ref} : couverture introuvable — public/images/guides/${g.couverture}`);
+    }
+    if (!Array.isArray(g.contenu) || g.contenu.length < 2) {
+      erreurs.push(`${ref} : « contenu » doit lister au moins deux points`);
+    }
+  });
+
+  (donnees.avis || []).forEach((a, i) => {
+    const ref = `avis[${i}]`;
+    for (const cle of Object.keys(a)) {
+      if (!CHAMPS_AVIS.has(cle)) {
+        erreurs.push(`${ref} : champ « ${cle} » interdit — pays et profil seulement`);
+      }
+    }
+    if (!a.texte) erreurs.push(`${ref} : « texte » manquant`);
+    if (!a.pays) erreurs.push(`${ref} : « pays » manquant`);
+    if (!/^[A-Z]{2}$/.test(a.codePays || '')) {
+      erreurs.push(`${ref} : « codePays » attendu sur deux lettres (CM, GN…)`);
+    }
+    if (!Array.isArray(a.guides) || a.guides.length === 0) {
+      erreurs.push(`${ref} : « guides » doit citer au moins un guide`);
+    } else {
+      for (const id of a.guides) {
+        if (!ids.has(id)) erreurs.push(`${ref} : guide inconnu « ${id} »`);
+      }
+    }
+    if (!dateLongue(a.date || '')) erreurs.push(`${ref} : « date » invalide (AAAA-MM-JJ)`);
+    if (!SOURCES_AVIS.has(a.source)) {
+      erreurs.push(`${ref} : « source » attendue parmi ${[...SOURCES_AVIS].join(', ')}`);
+    }
+  });
+
+  if (erreurs.length) {
+    throw new Error(
+      `content/guides.json :\n${erreurs.map((e) => `    - ${e}`).join('\n')}`,
+    );
+  }
+}
+
+/** « Guide Datamine » ou « Guides Datamine et Leapfrog ». */
+function libelleGuides(ids, guides) {
+  const noms = ids.map((id) => guides.find((g) => g.id === id).court);
+  const liste = noms.length > 1
+    ? `${noms.slice(0, -1).join(', ')} et ${noms[noms.length - 1]}`
+    : noms[0];
+  return `${noms.length > 1 ? 'Guides' : 'Guide'} ${liste}`;
+}
+
 /**
  * Charge tout le contenu du site.
  * @returns {{site, formations, categories, references, temoignages, formateur,
- *            galerie}}
+ *            galerie, guides, avisGuides}}
  */
 export function chargerContenu() {
   const site = lireJson('site.json');
@@ -163,6 +250,18 @@ export function chargerContenu() {
   const temoignages = lireJson('temoignages.json');
   const formateur = lireJson('formateur.json');
   const galerie = lireJsonFacultatif('galerie.json', { photos: [] });
+
+  const donneesGuides = lireJsonFacultatif('guides.json', { guides: [], avis: [] });
+  validerGuides(donneesGuides);
+  const guides = donneesGuides.guides || [];
+  // Un avis s'affiche avec le composant des temoignages : le pays tient lieu
+  // de nom, le code du pays de pastille. Jamais d'initiales de personne.
+  const avisGuides = (donneesGuides.avis || []).map((a) => ({
+    ...a,
+    auteur: a.pays,
+    role: [a.profil, libelleGuides(a.guides, guides)].filter(Boolean).join(' · '),
+    initiales: a.codePays,
+  }));
 
   const dossier = join(CONTENU, 'formations');
   const fichiers = readdirSync(dossier)
@@ -179,6 +278,15 @@ export function chargerContenu() {
   for (const f of formations) {
     if (vus.has(f.id)) throw new Error(`Identifiant en double : « ${f.id} »`);
     vus.add(f.id);
+  }
+
+  for (const g of guides) {
+    if (g.formation && !vus.has(g.formation)) {
+      throw new Error(
+        `content/guides.json : le guide « ${g.id} » renvoie a la formation `
+        + `« ${g.formation} », absente de content/formations/.`,
+      );
+    }
   }
 
   // Ordre d'affichage : les formations phares d'abord, puis les nouveautes,
@@ -202,5 +310,6 @@ export function chargerContenu() {
 
   return {
     site, formations, categories, references, temoignages, formateur, galerie,
+    guides, avisGuides,
   };
 }

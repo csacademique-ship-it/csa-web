@@ -17,6 +17,7 @@ import { aujourdhui, enLettres } from './lib/format.mjs';
 import { imagesManquantes } from './components/image.mjs';
 import { pageFormation } from './pages/formation.mjs';
 import { pageInscription } from './pages/inscription.mjs';
+import { pageGuides } from './pages/guides.mjs';
 import {
   pageAccueil, pageCatalogue, pageServices, pageAPropos, pageMentions,
   pageMerci,
@@ -39,6 +40,7 @@ function sitemap(contenu) {
   const urls = [
     ['index.html', '1.0'],
     ['formations.html', '0.9'],
+    ['guides.html', '0.8'],
     ['services.html', '0.7'],
     ['a-propos.html', '0.6'],
     ['inscription.html', '0.8'],
@@ -90,6 +92,7 @@ export function construire() {
   // 2. pages institutionnelles
   ecrire(fichiers, 'index.html', pageAccueil(contenu));
   ecrire(fichiers, 'formations.html', pageCatalogue(contenu));
+  ecrire(fichiers, 'guides.html', pageGuides(contenu));
   ecrire(fichiers, 'services.html', pageServices(contenu));
   ecrire(fichiers, 'a-propos.html', pageAPropos(contenu));
   ecrire(fichiers, 'inscription.html', pageInscription(contenu));
@@ -135,9 +138,14 @@ function poidsDossier(dossier) {
 
 /** Controles metier affiches apres chaque build. */
 export function controles(contenu) {
-  const { site, formations, references, temoignages } = contenu;
+  const { site, formations, references, temoignages, guides, avisGuides } = contenu;
   const alertes = [];
   const ok = [];
+
+  if (guides.length) {
+    ok.push(`${guides.length} guides pratiques en vente, `
+      + `${avisGuides.length} avis de lecteurs (pays et profil seulement)`);
+  }
 
   const proposes = formations.filter((f) => f.statutPrix !== 'ferme');
   if (proposes.length) {

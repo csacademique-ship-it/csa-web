@@ -42,6 +42,7 @@ csa-web/
 │   ├── formations/*.md          une fiche par formation (18)
 │   ├── references.json          clients institutionnels
 │   ├── temoignages.json         vide tant que rien n'est collecté
+│   ├── guides.json              guides pratiques en PDF et avis des lecteurs
 │   └── formateur.json           parcours du formateur
 │
 ├── public/                  ← FICHIERS SERVIS TELS QUELS

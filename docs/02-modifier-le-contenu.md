@@ -219,6 +219,50 @@ Pour en ajouter un :
 
 ---
 
+## Ajouter un guide pratique ou un avis de lecteur
+
+Les guides pratiques vendus sur la boutique Chariow, et les avis de leurs
+lecteurs, sont dans `content/guides.json`. Ils s'affichent sur la page
+`guides.html` et dans la section « Guides pratiques » de l'accueil. Ce ne
+sont pas des témoignages de formation : ils ne vont pas dans
+`temoignages.json`, sinon ils apparaîtraient sur les pages des formations.
+
+**Un avis de lecteur** se recopie mot pour mot, fautes de frappe comprises :
+on peut le couper, jamais le reformuler.
+
+```json
+{
+  "texte": "C'est un très bon document",
+  "guides": ["datamine"],
+  "pays": "Guinée",
+  "codePays": "GN",
+  "profil": "Géologue",
+  "date": "2026-11-23",
+  "source": "e-mail"
+}
+```
+
+- `guides` : le ou les guides cités (`datamine`, `leapfrog`, `oasis-montaj`) ;
+- `codePays` : deux lettres majuscules, affichées dans la pastille ;
+- `profil` : `""` quand on ne le connaît pas ;
+- `source` : `e-mail`, `boutique` ou `whatsapp`.
+
+> **Le dépôt est public.** Aucun nom, aucune adresse e-mail, aucun numéro de
+> lecteur dans ce fichier : le build refuse tout autre champ, et un test
+> vérifie qu'aucun texte ne contient d'adresse ni de numéro. Qui a écrit quel
+> avis se note dans le dossier interne de CSA.
+
+**Un nouveau guide** : copier une entrée existante de `guides`, déposer sa
+couverture dans `public/images/guides/` (`.webp`, 600 × 848 px), et
+renseigner en particulier :
+
+- `prix` : le montant de la boutique, en nombre (`1999`). À changer ici le
+  jour où il change sur Chariow ;
+- `lien` : l'adresse du produit (`https://yazrojes.mychariow.shop/prd_…`) ;
+- `formation` : l'identifiant de la formation accompagnée qui lui répond.
+
+---
+
 ## Nommer un client institutionnel
 
 `content/references.json` :
