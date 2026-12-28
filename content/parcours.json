@@ -1,0 +1,390 @@
+{
+  "_lisezMoi": [
+    "Familles, metiers, etapes de la maquette d'accueil et logiciels enseignes.",
+    "Chaque formation doit apparaitre dans UNE famille : le test « familles » le verifie.",
+    "Les couleurs des familles sont dans public/assets/css/csa.css (attribut data-f)."
+  ],
+  "familles": [
+    {
+      "id": "explo",
+      "nom": "Exploration et géophysique",
+      "court": "Exploration",
+      "formations": ["aeromagnetisme-oasis-montaj"]
+    },
+    {
+      "id": "carto",
+      "nom": "Cartographie et télédétection",
+      "court": "Cartographie",
+      "formations": ["qgis-pro", "arcgis-10", "google-earth-engine", "cartographie-predictive"]
+    },
+    {
+      "id": "model",
+      "nom": "Modélisation et estimation",
+      "court": "Modélisation",
+      "formations": ["leapfrog-geo", "leapfrog-geo-edge", "datamine-rm", "geovia-surpac", "maptek-vulcan", "isatis-neo"]
+    },
+    {
+      "id": "plan",
+      "nom": "Planification et exploitation",
+      "court": "Planification",
+      "formations": ["planification-miniere"]
+    },
+    {
+      "id": "envi",
+      "nom": "Environnement et eau",
+      "court": "Environnement",
+      "formations": ["isatis-pollution", "sig-teledetection-pollution", "geostatistique-ia-hydrogeologie", "rockworks"]
+    },
+    {
+      "id": "data",
+      "nom": "Données et intelligence artificielle",
+      "court": "Données et IA",
+      "formations": ["geostatistique-r-python", "acp-rstudio", "sql-bases-geologiques", "ia-generative", "excel-gestion-scolaire"]
+    }
+  ],
+  "metiers": [
+    {
+      "id": "exploration",
+      "nom": "Géologue d'exploration",
+      "famille": "explo",
+      "phrase": "Cherche, cartographie, échantillonne, puis propose les cibles à forer.",
+      "parcours": ["qgis-pro", "aeromagnetisme-oasis-montaj", "leapfrog-geo"]
+    },
+    {
+      "id": "ressources",
+      "nom": "Géologue ressources",
+      "famille": "model",
+      "phrase": "Construit le modèle du gisement, chiffre le tonnage, la teneur et leur incertitude.",
+      "parcours": ["datamine-rm", "geovia-surpac", "leapfrog-geo", "isatis-neo", "leapfrog-geo-edge"]
+    },
+    {
+      "id": "planificateur",
+      "nom": "Planificateur minier",
+      "famille": "plan",
+      "phrase": "Transforme un modèle de blocs en fosse, en phases et en calendrier de production.",
+      "parcours": ["geovia-surpac", "maptek-vulcan", "planification-miniere"]
+    },
+    {
+      "id": "geomaticien",
+      "nom": "Géomaticien",
+      "famille": "carto",
+      "phrase": "Tient les cartes et les bases spatiales dont tout le projet dépend.",
+      "parcours": ["qgis-pro", "arcgis-10", "google-earth-engine", "cartographie-predictive"]
+    },
+    {
+      "id": "environnement",
+      "nom": "Environnementaliste minier",
+      "famille": "envi",
+      "phrase": "Mesure les impacts, suit l'eau et les sols, prépare la remise en état.",
+      "parcours": ["qgis-pro", "sig-teledetection-pollution", "isatis-pollution", "rockworks", "geostatistique-ia-hydrogeologie"]
+    },
+    {
+      "id": "donnees",
+      "nom": "Data scientist des géosciences",
+      "famille": "data",
+      "phrase": "Nettoie, analyse, automatise et prédit à partir des données du terrain.",
+      "parcours": ["excel-gestion-scolaire", "geostatistique-r-python", "acp-rstudio", "sql-bases-geologiques", "cartographie-predictive"]
+    }
+  ],
+  "etapes": [
+    {
+      "titre": "Explorer",
+      "texte": "L'avion mesure le champ magnétique. L'anomalie dit où chercher.",
+      "formations": ["aeromagnetisme-oasis-montaj", "google-earth-engine", "cartographie-predictive"]
+    },
+    {
+      "titre": "Forer",
+      "texte": "Les sondages traversent le sous-sol et le décrivent, mètre par mètre.",
+      "formations": ["sql-bases-geologiques", "rockworks"]
+    },
+    {
+      "titre": "Modéliser",
+      "texte": "Entre les sondages, le modèle dessine la forme du gisement.",
+      "formations": ["leapfrog-geo", "maptek-vulcan"]
+    },
+    {
+      "titre": "Estimer",
+      "texte": "Chaque bloc reçoit une teneur, et l'incertitude qui va avec.",
+      "formations": ["isatis-neo", "datamine-rm", "geostatistique-r-python"]
+    },
+    {
+      "titre": "Planifier",
+      "texte": "La fosse se creuse phase par phase, au rythme que l'économie permet.",
+      "formations": ["planification-miniere", "geovia-surpac"]
+    },
+    {
+      "titre": "Restaurer",
+      "texte": "L'eau, les sols et les arbres se suivent longtemps après le dernier camion.",
+      "formations": ["sig-teledetection-pollution", "isatis-pollution", "geostatistique-ia-hydrogeologie"]
+    }
+  ],
+  "logiciels": [
+    {
+      "symbole": "Qg",
+      "nom": "QGIS",
+      "role": "Cartes et analyses",
+      "formation": "qgis-pro"
+    },
+    {
+      "symbole": "Ag",
+      "nom": "ArcGIS",
+      "role": "Géodatabases",
+      "formation": "arcgis-10"
+    },
+    {
+      "symbole": "Ge",
+      "nom": "Earth Engine",
+      "role": "Quarante ans d'images",
+      "formation": "google-earth-engine"
+    },
+    {
+      "symbole": "Om",
+      "nom": "Oasis montaj",
+      "role": "Aéromagnétisme",
+      "formation": "aeromagnetisme-oasis-montaj"
+    },
+    {
+      "symbole": "Lf",
+      "nom": "Leapfrog Geo",
+      "role": "Modèle géologique",
+      "formation": "leapfrog-geo"
+    },
+    {
+      "symbole": "Le",
+      "nom": "Leapfrog Edge",
+      "role": "Ressources",
+      "formation": "leapfrog-geo-edge"
+    },
+    {
+      "symbole": "Dm",
+      "nom": "Datamine RM",
+      "role": "Du sondage au rapport",
+      "formation": "datamine-rm"
+    },
+    {
+      "symbole": "Su",
+      "nom": "Surpac",
+      "role": "Solides et blocs",
+      "formation": "geovia-surpac"
+    },
+    {
+      "symbole": "Vu",
+      "nom": "Vulcan",
+      "role": "Modèle et design",
+      "formation": "maptek-vulcan"
+    },
+    {
+      "symbole": "Is",
+      "nom": "ISATIS NEO",
+      "role": "Krigeage",
+      "formation": "isatis-neo"
+    },
+    {
+      "symbole": "Wh",
+      "nom": "Whittle",
+      "role": "Optimisation de fosse",
+      "formation": "planification-miniere"
+    },
+    {
+      "symbole": "Ms",
+      "nom": "MineSched",
+      "role": "Planning de production",
+      "formation": "planification-miniere"
+    },
+    {
+      "symbole": "Rw",
+      "nom": "RockWorks",
+      "role": "Forages et nappes",
+      "formation": "rockworks"
+    },
+    {
+      "symbole": "En",
+      "nom": "ENVI",
+      "role": "Indices et corrections",
+      "formation": "sig-teledetection-pollution"
+    },
+    {
+      "symbole": "Er",
+      "nom": "ERDAS",
+      "role": "Classification d'images",
+      "formation": "sig-teledetection-pollution"
+    },
+    {
+      "symbole": "R",
+      "nom": "R et RStudio",
+      "role": "Statistiques",
+      "formation": "acp-rstudio"
+    },
+    {
+      "symbole": "Py",
+      "nom": "Python",
+      "role": "Automatisation",
+      "formation": "geostatistique-r-python"
+    },
+    {
+      "symbole": "Sk",
+      "nom": "scikit-learn",
+      "role": "Apprentissage",
+      "formation": "cartographie-predictive"
+    },
+    {
+      "symbole": "Sq",
+      "nom": "SQL",
+      "role": "Bases de sondages",
+      "formation": "sql-bases-geologiques"
+    },
+    {
+      "symbole": "Ex",
+      "nom": "Excel",
+      "role": "Gestion et bulletins",
+      "formation": "excel-gestion-scolaire"
+    }
+  ],
+  "services": [
+    {
+      "id": "cartographie",
+      "famille": "carto",
+      "image": "formations/arcgis-10",
+      "nom": "Cartographie et SIG",
+      "phrase": "Vos levés, vos plans scannés et les images satellites réunis dans une base propre, puis une carte qui aide à décider.",
+      "recu": [
+        "Une géodatabase propre et documentée",
+        "Des cartes prêtes à imprimer et à publier",
+        "Le projet SIG, avec ses couches et ses styles"
+      ]
+    },
+    {
+      "id": "drone",
+      "famille": "carto",
+      "image": "formations/google-earth-engine",
+      "nom": "Drone et topographie",
+      "phrase": "Un site entier relevé en quelques vols, puis mesuré au bureau aussi souvent qu'il le faut.",
+      "recu": [
+        "Une orthophoto et un modèle de terrain géoréférencés",
+        "Un calcul de volumes et des profils cotés",
+        "Des fichiers prêts pour le SIG et le logiciel minier"
+      ]
+    },
+    {
+      "id": "prospection",
+      "famille": "explo",
+      "image": "decor/carottes",
+      "nom": "Prospection et exploration",
+      "phrase": "Chercher large, puis de plus en plus petit, jusqu'à savoir où forer.",
+      "recu": [
+        "Une carte géologique et une base d'échantillons",
+        "Des cibles classées, avec leurs raisons",
+        "Un plan de sondage et le suivi du chantier"
+      ]
+    },
+    {
+      "id": "geophysique",
+      "famille": "explo",
+      "image": "formations/aeromagnetisme-oasis-montaj",
+      "nom": "Géophysique et géochimie",
+      "phrase": "Une même zone, plusieurs lectures : chacune dit autre chose de ce que le sol recouvre.",
+      "recu": [
+        "Les grilles traitées et leurs paramètres",
+        "Les cartes interprétées, linéaments compris",
+        "Le schéma structural et les zones à vérifier"
+      ]
+    },
+    {
+      "id": "ressources",
+      "famille": "model",
+      "image": "formations/leapfrog-geo-edge",
+      "nom": "Estimation des ressources",
+      "phrase": "Un tonnage n'a de valeur que si l'on peut refaire le chemin qui y mène.",
+      "recu": [
+        "Le modèle de blocs et ses contrôles",
+        "Un rapport de ressources structuré",
+        "La revue critique d'une estimation existante"
+      ]
+    },
+    {
+      "id": "planification",
+      "famille": "plan",
+      "image": "formations/planification-miniere",
+      "nom": "Planification minière",
+      "phrase": "Transformer un modèle de blocs en un calendrier que l'équipe peut tenir.",
+      "recu": [
+        "Les plans de fosse, de phases et de rampes",
+        "Le calendrier de production",
+        "Le fichier source, réutilisable par votre équipe"
+      ]
+    },
+    {
+      "id": "environnement",
+      "famille": "envi",
+      "image": "formations/isatis-pollution",
+      "nom": "Environnement, pollution, eau",
+      "phrase": "Mesurer ce qui a changé dans un sol, une rivière ou une nappe, et dire avec quelle certitude.",
+      "recu": [
+        "Une carte avec son incertitude, pas seulement une moyenne",
+        "Un rapport lisible par un décideur",
+        "Un réseau de suivi à reprendre l'année suivante"
+      ]
+    },
+    {
+      "id": "donnees",
+      "famille": "data",
+      "image": "formations/sql-bases-geologiques",
+      "nom": "Données, IA et recherche",
+      "phrase": "Avant d'être intelligente, une donnée doit être juste. Nous commençons toujours par là.",
+      "recu": [
+        "Une base unique, contrôlée et documentée",
+        "Des analyses et des graphiques prêts pour un rapport",
+        "Des scripts et des tableaux de bord réutilisables"
+      ]
+    },
+    {
+      "id": "sur-mesure",
+      "famille": "data",
+      "image": "formations/ia-generative",
+      "nom": "Formations sur mesure et capsules",
+      "phrase": "Un programme écrit pour votre métier, sur vos données, en ligne ou chez vous.",
+      "recu": [
+        "Un programme et des exercices écrits pour votre équipe",
+        "Des capsules vidéo : une tâche, montrée du début à la fin",
+        "Les supports, les données et l'exercice corrigé"
+      ]
+    }
+  ],
+  "horizons": [
+    {
+      "nom": "Former et rayonner",
+      "texte": "Formations, conférences, livre et communauté : installer une école de référence en géosciences."
+    },
+    {
+      "nom": "Accompagner",
+      "texte": "Missions de cartographie, d'exploration, d'environnement et d'estimation pour les entreprises et les administrations."
+    },
+    {
+      "nom": "Opérer",
+      "texte": "Explorer, exploiter, puis remettre en état, avec des professionnels formés ici."
+    }
+  ],
+  "images": {
+    "acp-rstudio": "Nuage de points de géochimie en trois groupes de couleur, projeté sur le plan des deux premiers axes",
+    "aeromagnetisme-oasis-montaj": "Avion survolant une carte d'anomalie magnétique en relief, colorée du bleu au rose",
+    "arcgis-10": "Pile de couches d'une carte : modèle de terrain, limites, géologie, hydrographie et synthèse colorée",
+    "cartographie-predictive": "Trois couches de données entrent dans un réseau de neurones, qui rend une carte de probabilité en relief",
+    "datamine-rm": "Gisement de fer en deux domaines, rose et vert, découpé en blocs et traversé de sondages",
+    "excel-gestion-scolaire": "Tableau de notes en relief d'où sortent trois bulletins imprimés",
+    "geostatistique-ia-hydrogeologie": "Terrain soulevé qui laisse voir la nappe et deux cônes de pompage sous les forages",
+    "geostatistique-r-python": "Gisement latéritique en couches, sondages colorés par teneur, script et variogramme",
+    "geovia-surpac": "Modèle de blocs coloré par teneur et traversé par des sondages",
+    "google-earth-engine": "Satellite balayant un disque de paysage dont une partie est classée en couleurs",
+    "ia-generative": "Affiche, graphique, vidéo et page produits à partir d'une consigne tapée",
+    "isatis-neo": "Ellipsoïde de recherche autour d'un bloc à estimer, entouré de sondages",
+    "isatis-pollution": "Coupe de terrain : un panache de pollution sous une usine, suivi par des piézomètres",
+    "leapfrog-geo": "Modèle géologique : trois filons et une intrusion entre des sondages, sous leur couverture",
+    "leapfrog-geo-edge": "Filon d'or modélisé qui se transforme en blocs colorés par teneur",
+    "maptek-vulcan": "Enveloppe transparente d'un gisement autour de ses blocs et de ses sondages",
+    "planification-miniere": "Trois phases de fosse emboîtées au-dessus d'une coupe de terrain",
+    "qgis-pro": "Relief de l'Afrique en trois dimensions, avec une épingle sur le Cameroun",
+    "rockworks": "Panneaux de coupe géologique reliés entre sept forages",
+    "sig-teledetection-pollution": "Rivière brunie par l'orpaillage, dont l'image satellite est convertie en colonnes colorées",
+    "sql-bases-geologiques": "Carotte de sondage reliée à trois tables de données et à une requête"
+  }
+}
