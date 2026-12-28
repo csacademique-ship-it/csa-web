@@ -61,17 +61,17 @@ section obligatoire manque.
 
 | Titre `##` | Ce qu'il devient sur la page |
 |---|---|
-| `## Problème` | Bloc « Pourquoi cette formation existe » |
-| `## Promesse` | Bloc « Ce que vous en retirez » |
-| `## Licence` | Encadré orange d'avertissement (facultatif) |
+| `## Problème` | Section « Le problème » |
+| `## Promesse` | Section « Ce que vous saurez faire en sortant » |
+| `## Licence` | Bloc « Le logiciel » (facultatif) |
 | `## Public` | Liste « Pour qui » |
-| `## Prérequis` | Liste « Prérequis » |
-| `## Acquis` | Liste « Ce que vous saurez faire » |
-| `## Programme` | Accordéon — un `###` par module |
-| `## Fil rouge` | Encadré bleu sous le programme |
+| `## Prérequis` | Liste « Ce qu'il faut avoir » |
+| `## Acquis` | Liste « Vos acquis, un par un » |
+| `## Programme` | Accordéon « Le programme » : un `###` par module |
+| `## Fil rouge` | Encadré « Le fil rouge », à côté du programme |
 | `## Preuves` | Cartes « Pourquoi nous faire confiance » |
 | `## Différenciateurs` | Liste « Ce qui nous distingue » |
-| `## FAQ` | Accordéon — un `###` par question |
+| `## FAQ` | Accordéon « Vos questions » : un `###` par question |
 
 ### La mise en forme disponible
 
@@ -156,8 +156,8 @@ La date s'écrit `AAAA-MM-JJ`. Le site calcule le jour de la semaine et affiche
 « dimanche 15 novembre 2026 » en haut et en bas de la fiche, ainsi que sur sa
 carte dans le catalogue. Une date impossible arrête le build.
 
-> **Le site ne retire pas une date passée tout seul.** Une fois la session
-> démarrée, supprimez la ligne ou mettez la date de la session suivante.
+> **Une date passée ne s'affiche plus :** le site la retire de lui-même, même
+> sans nouvelle mise en ligne. Pensez tout de même à écrire la suivante.
 
 ---
 
@@ -174,15 +174,45 @@ sections et des indications de rédaction. Remplissez-le, puis :
 npm run build
 ```
 
-Le build vous dira ce qui manque encore. Pensez ensuite à :
+Le rapport du build vous dira ce qui manque encore. Pensez ensuite à :
 
-1. **Déposer le visuel** — `public/images/formations/estimation-souterraine.webp`
+1. **La ranger dans une famille** : `content/parcours.json`, clé `familles`.
+   C'est la famille qui donne sa couleur à la fiche, et sa place au catalogue.
+2. **Déposer son image** : `public/images/formations/estimation-souterraine.webp`
+   et la décrire dans `content/parcours.json`, clé `images`
    (voir [3. Images](03-images.md))
-2. **Mettre à jour le compteur** dans `content/site.json` :
+3. **Mettre à jour le compteur** dans `content/site.json` :
    ```json
-   { "valeur": "19", "libelle": "formations au catalogue", "detail": "…" }
+   { "valeur": "22", "libelle": "formations au catalogue", "detail": "…" }
    ```
-   Si vous l'oubliez, le build vous prévient — il recompte à chaque fois.
+   Si vous l'oubliez, le build vous prévient : il recompte à chaque fois.
+4. **Lui donner une démonstration**, si le sujet s'y prête : voir
+   [5. Architecture](05-architecture.md). Sans démonstration, la section
+   « À vous de jouer » n'apparaît pas, et la fiche reste complète.
+
+### La pastille « Nouveau »
+
+`"nouveau": true` marque une formation récente. La pastille ne s'affiche que
+si **moins d'un tiers du catalogue** la porte : au-delà, elle ne dit plus rien
+et disparaît partout. Pour la faire revenir, passez `"nouveau"` à `false` sur
+les formations les plus anciennes.
+
+---
+
+## Changer les familles, les parcours par métier, les logiciels
+
+Tout est dans `content/parcours.json` :
+
+| Clé | Ce qu'elle commande |
+|---|---|
+| `familles` | les six familles, leurs formations et l'ordre du catalogue |
+| `metiers` | « Quel est votre métier ? » : le chemin conseillé à chaque profil |
+| `etapes` | les six étapes de la maquette de mine, sur l'accueil |
+| `logiciels` | le tableau des outils enseignés |
+| `images` | la description de chaque image de formation |
+
+On n'y écrit que des identifiants de formation (`leapfrog-geo`). Un identifiant
+mal recopié fait échouer les tests, avec le nom fautif.
 
 ---
 

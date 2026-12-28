@@ -173,7 +173,7 @@ construire le site.
 
 - [ ] La page d'accueil s'affiche, le logo est net
 - [ ] Le menu s'ouvre au tap
-- [ ] Les 18 fiches formation s'ouvrent
+- [ ] Les 21 fiches formation s'ouvrent
 - [ ] Chaque bouton WhatsApp ouvre WhatsApp avec le message pré-rempli
 - [ ] Le formulaire refuse un e-mail invalide
 - [ ] Un envoi complet redirige vers `merci.html`

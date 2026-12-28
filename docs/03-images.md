@@ -1,120 +1,96 @@
 # 3. Les images
 
-## Comment ça marche
+Chaque formation a **sa propre image**, qui montre ce qu'on y fait : des filons
+entre des sondages pour Leapfrog Geo, des phases de fosse pour la
+planification, une ellipse de recherche autour d'un bloc pour ISATIS NEO…
 
-Le site cherche, pour chaque formation, un fichier portant son identifiant :
-
-```
-public/images/formations/leapfrog-geo.webp
-public/images/formations/acp-rstudio.jpg
-```
-
-**Extensions acceptées**, par ordre de préférence :
-`.avif` · `.webp` · `.jpg` · `.jpeg` · `.png` · `.svg`
-
-Si le fichier existe, il est utilisé. S'il n'existe pas, un bloc bleu aux
-couleurs CSA prend sa place, avec le nom de la formation. Le site n'est
-jamais cassé, jamais troué — mais il paraît inachevé.
-
-Le format attendu est **16:9 paysage**, idéalement 1600 × 900 pixels.
+Elles ont été construites en trois dimensions pour CSA en décembre 2026, toutes
+dans le même style : même lumière, même angle, **fond transparent**. La couleur
+derrière l'image est celle de la famille de la formation ; la page s'en charge.
 
 ---
 
-## Les 18 visuels d'attente en place
+## Les trois fichiers d'une formation
 
-Les 18 formations sont **déjà illustrées**, par les illustrations
-vectorielles produites pour CSA : variogramme, modèle de blocs, biplot ACP,
-panache de pollution, image satellite classifiée, fosse en gradins…
+| Fichier | Où il sert | Format |
+|---|---|---|
+| `public/images/formations/<id>.webp` | le haut de la fiche, sur ordinateur | 1200 px de large, moins de 200 Ko |
+| `public/images/formations/<id>-carte.webp` | les cartes du catalogue, les téléphones | 720 px de large, moins de 110 Ko |
+| `public/images/partage/<id>.jpg` | l'aperçu quand on envoie le lien sur WhatsApp, Facebook ou LinkedIn | 1200 × 630 px, moins de 300 Ko |
 
-| | |
+`<id>` est l'identifiant de la fiche : `leapfrog-geo`, `acp-rstudio`…
+
+Le **texte de remplacement**, lu par les lecteurs d'écran et par Google, est
+dans `content/parcours.json`, clé `images` :
+
+```json
+"qgis-pro": "Relief de l'Afrique en trois dimensions, avec une épingle sur le Cameroun"
+```
+
+Décrivez ce que l'on voit, pas ce que la formation promet.
+
+### S'il manque un fichier
+
+Rien ne casse :
+
+- sans `-carte`, la grande image sert partout, plus lourde sur téléphone ;
+- sans aucune image, un bloc à la couleur de la famille prend sa place, avec le
+  nom de la formation ;
+- sans image de partage, l'aperçu général `partage/csa.jpg` s'affiche.
+
+Le rapport du build (`npm run build`) dit ce qui manque, formation par
+formation. Un test refuse que **deux formations partagent la même image**.
+
+> Les fichiers `.svg` du même dossier sont les anciennes illustrations. Ils ne
+> servent plus que de secours, si l'image d'une formation disparaissait.
+
+---
+
+## Donner une image à une nouvelle formation
+
+**Le mieux : une image du même style.** Les outils de fabrication (scènes 3D,
+détourage, aperçus de partage) sont dans le dossier `csa-web-2027-atelier`, à
+côté de celui du site, avec leur mode d'emploi : `REPRISE.md`. Ils ne sont pas
+dans ce dépôt.
+
+**En attendant**, une photo ou une capture nette fait l'affaire. Elle doit
+montrer le sujet de *cette* formation : c'est le premier reproche qu'un
+visiteur fait à un catalogue. Passez-la par
+[squoosh.app](https://squoosh.app), gratuit et sans installation :
+
+- largeur : **1200 px**, puis **720 px** pour la version `-carte`
+- format : **WebP**
+- qualité : **75**
+
+Beaucoup de visiteurs sont sur un réseau mobile : une page du site pèse
+aujourd'hui moins de 400 Ko, images comprises. Gardons-la légère.
+
+---
+
+## Les aperçus de partage
+
+Ils reprennent le titre, la couleur et l'image de la fiche. Après avoir changé
+un titre, relancez-les depuis l'atelier : `node partage.mjs <id>` pour une
+formation, `node partage.mjs` pour toutes.
+
+WhatsApp et Facebook gardent l'ancien aperçu en mémoire quelque temps : c'est
+normal, il se met à jour tout seul.
+
+---
+
+## Les autres images
+
+| Dossier | Contenu |
 |---|---|
-| Poids des 18 réunies | **172 Ko** — moins qu'une seule image IA compressée |
-| Format | 16:9 exact (`viewBox="0 0 640 360"`) |
-| Palette | le bleu CSA du site |
-| Accessibilité | `role="img"` et titre descriptif sur chacune |
+| `public/images/decor/` | les illustrations des pages : maquette d'accueil, services, courbes de niveau, coupe du pied de page |
+| `public/images/galerie/` | les photos de terrain, avec leurs légendes dans `content/galerie.json` |
+| `public/images/guides/` | les couvertures des guides pratiques |
+| `public/images/brand/` | le logo, l'icône d'onglet, le portrait du formateur |
 
-C'est un choix assumé : pour un visiteur en 3G, 172 Ko contre 3 Mo change
-tout, et une illustration technique juste vaut mieux qu'une image de synthèse
-approximative.
+Pour les photos, deux règles qui ne changent pas :
 
-**`.svg` est volontairement en dernier dans l'ordre de préférence.** Le jour
-où vous déposez `isatis-neo.webp`, il passe devant `isatis-neo.svg` sans que
-vous ayez quoi que ce soit à supprimer ni à reconfigurer. Vous pouvez donc
-remplacer les visuels **un par un, à votre rythme**, en commençant par les
-formations qui vendent le plus.
-
----
-
-## Générer les images
-
-**[docs/prompts-images-ia.md](prompts-images-ia.md) contient les 18 prompts
-prêts à coller**, avec un bloc de style commun qui garantit que les 18 images
-se ressemblent.
-
-En résumé :
-
-1. Ouvrez ChatGPT, Gemini, Midjourney ou l'outil de votre choix
-2. Collez le bloc « STYLE COMMUN », puis le prompt de la formation
-3. Demandez le format 16:9
-4. Enregistrez sous le nom exact indiqué
-
----
-
-## Alléger avant de mettre en ligne
-
-Une image générée pèse souvent **2 à 4 Mo**. C'est beaucoup trop : une bonne
-partie de vos visiteurs sont en 3G.
-
-Passez chaque image par **[squoosh.app](https://squoosh.app)** — gratuit,
-dans le navigateur, rien à installer :
-
-- Largeur : **1600 px**
-- Format : **WebP**
-- Qualité : **75**
-
-Visez **moins de 200 Ko par image**. Le site entier doit rester sous 5 Mo.
-
----
-
-## Savoir ce qui manque
-
-Chaque build vous le dit :
-
-```
-  !!  18 visuel(s) manquant(s) sur 18 -> bloc de remplacement affiche.
-        Deposez les images dans public/images/formations/ :
-        - acp-rstudio.webp
-        - arcgis-10.webp
-        …
-```
-
-Quand la ligne devient `OK 18 visuels presents`, tout est en place.
-
----
-
-## Photos réelles plutôt qu'images générées
-
-Pour une formation technique, **une vraie photo vaut mieux qu'une image
-générée** : le prospect cherche à se projeter, et une image de synthèse trop
-lisse ne l'y aide pas.
-
-Ce qui fonctionne le mieux :
-
-- une photo d'une session CSA en cours, prise de dos ou de côté
-- une capture d'écran du logiciel pendant une démonstration
-- une carte ou un modèle réellement produit pendant la formation
-
-Le système est identique — même nom de fichier, même dossier. Deux règles :
-
-- **Accord des personnes photographiées** avant publication
-- **Aucun nom d'apprenant lisible** sur une capture d'écran
-
----
-
-## Le logo et le favicon
-
-`public/images/brand/` contient `logo-csa.png` (44 × 44 affiché) et
-`favicon.png`. Pour les remplacer, gardez les mêmes noms de fichier.
+- **accord des personnes photographiées** avant publication ;
+- **aucun nom d'apprenant lisible**, sur une attestation comme sur un écran.
 
 ---
 

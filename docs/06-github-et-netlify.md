@@ -101,7 +101,7 @@ vous et signalez-le : cela voudrait dire que le `.gitignore` n'a pas été pris
 en compte.
 
 Quelques minutes plus tard, un onglet **Actions** affiche une coche verte :
-GitHub a construit le site et lancé les 32 tests pour vérifier que tout va
+GitHub a construit le site et lancé les tests pour vérifier que tout va
 bien. Cette vérification tourne à chaque envoi. **Si elle passe au rouge, ne
 déployez pas** — quelque chose est cassé.
 
@@ -182,9 +182,7 @@ Le site fonctionne, mais il n'est pas encore complet. Par ordre d'importance :
 | À faire | Pourquoi c'est important | Où |
 |---|---|---|
 | **Brancher le formulaire** | Sans lui, les inscriptions basculent sur WhatsApp uniquement | [04-deploiement.md](04-deploiement.md), partie A |
-| **Générer les 18 images** | Le site paraît inachevé sans elles | [prompts-images-ia.md](prompts-images-ia.md) |
 | **Arbitrer les 3 tarifs** | Un prospect qui compare deux pages verra l'incohérence | Grille tarifaire du catalogue |
-| **Trancher la charte graphique** | Bleu (site, logos) ou navy/orange (supports LaTeX) — pas les deux | — |
 | **Collecter des témoignages** | Le levier de conversion le plus fort, aujourd'hui absent | `content/temoignages.json` |
 | **Accord écrit de Bafoussam** | Nécessaire pour nommer les 4 établissements | — |
 

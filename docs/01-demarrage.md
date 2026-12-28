@@ -82,7 +82,7 @@ Elle enchaîne trois choses :
 
 1. **le build** — construit le site, s'arrête net si une fiche est mal formée
 2. **les contrôles** — balises HTML, liens cassés, référencement, règles CSA
-3. **les tests** — 32 vérifications automatiques
+3. **les tests** — 47 vérifications automatiques
 
 Si tout est vert, le site est bon à publier. Si quelque chose échoue, le
 message vous dit exactement quel fichier et quelle ligne poser problème.

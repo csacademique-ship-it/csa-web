@@ -1,5 +1,10 @@
 # Les 18 visuels du site — prompts prêts à coller
 
+> **Document d'archive.** Depuis décembre 2026, chaque formation a une image 3D
+> construite pour CSA : voir [3. Images](03-images.md). Ne remplacez pas une de
+> ces images par une image générée avec ces prompts : elle ne ressemblerait plus
+> aux autres. Ils peuvent encore dépanner pour une formation toute nouvelle.
+
 Le site attend une image par formation. Tant qu'une image manque, un bloc
 bleu aux couleurs CSA prend sa place — le site n'est jamais cassé, mais il
 paraît inachevé. Ce document contient les 18 prompts à utiliser.
