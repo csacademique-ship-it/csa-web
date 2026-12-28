@@ -101,6 +101,14 @@ Le contrôle « URL du formulaire NON configuree » doit avoir disparu.
 > Déployer → Gérer les déploiements → crayon → Version : **Nouvelle version**
 > → Déployer. Sans cela, l'ancienne version continue de tourner.
 
+**Une nouvelle formation n'a rien à déclarer dans ce script.** Le site envoie le
+nom de la formation, et le script le recopie tel quel dans la feuille et dans
+les e-mails.
+
+**Le site attend la réponse du script avant de remercier.** Si le script refuse,
+ou ne répond pas, la personne lit un message et un bouton ouvre WhatsApp avec sa
+demande déjà rédigée.
+
 ---
 
 # B. Publier le site
@@ -189,7 +197,8 @@ construire le site.
 | Symptôme | Cause probable | Solution |
 |---|---|---|
 | « Le formulaire n'est pas encore connecté » | `urlFormulaire` non remplacée | A5 puis `npm run build` |
-| « L'envoi a échoué » | Déploiement non public | A4 : « Qui a accès » = Tout le monde |
+| « Votre demande n'a pas pu être confirmée » | Déploiement non public, ou quota Gmail atteint | A4 : « Qui a accès » = Tout le monde ; sinon attendre 24 h |
+| « Beaucoup de demandes arrivent en même temps » | Plus de 12 envois dans la même minute | Normal après une annonce ; limite `MAX_PAR_MINUTE` de `Code.gs` |
 | Ligne enregistrée, aucun e-mail | Quota Gmail atteint (100/jour) | Attendre 24 h |
 | Modification invisible en ligne | Site pas reconstruit ou pas redéployé | `npm run build` puis redéployer |
 | Netlify : « Page not found » | Vous avez déposé `csa-web` au lieu de `dist` | Redéposer `dist` |
