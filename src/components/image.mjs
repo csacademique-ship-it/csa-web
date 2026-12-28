@@ -1,34 +1,26 @@
 /**
  * Visuel de formation.
  *
- * Les images sont produites par intelligence artificielle et deposees
- * manuellement dans `public/images/formations/`. Le nom du fichier doit
- * etre l'identifiant de la formation, avec l'une des extensions admises.
+ * Chaque formation a son image, qui montre ce qu'on y fait : un filon entre
+ * des sondages pour Leapfrog, des phases de fosse pour la planification…
+ * Deux fichiers par formation, a fond transparent, dans
+ * `public/images/formations/` :
  *
- *   public/images/formations/leapfrog-geo.webp
- *   public/images/formations/acp-rstudio.jpg
+ *   leapfrog-geo.webp         la grande, pour l'ouverture de la fiche (1200 px)
+ *   leapfrog-geo-carte.webp   la petite, pour les cartes et les telephones (720 px)
  *
- * Les prompts a utiliser sont dans `docs/prompts-images-ia.md`.
- *
- * Tant qu'une image est absente, un bloc de remplacement aux couleurs CSA
- * est affiche a sa place — jamais une image cassee, jamais un trou dans la
- * mise en page. `npm run check` liste les images manquantes.
+ * Les textes de remplacement sont dans `content/parcours.json`, cle « images ».
+ * Sans image, un bloc aux couleurs de la famille prend la place : jamais une
+ * image cassee, jamais un trou. Le build liste les images manquantes.
  */
 
-import { existsSync } from 'node:fs';
+import { existsSync, openSync, readSync, closeSync } from 'node:fs';
 import { join } from 'node:path';
 import { PUBLIC } from '../lib/chemins.mjs';
 import { esc } from '../lib/html.mjs';
+import { parcours } from '../lib/parcours.mjs';
 
-/**
- * Extensions acceptees, par ordre de preference.
- *
- * `svg` est volontairement EN DERNIER. Les 18 illustrations vectorielles de
- * CSA servent de visuels d'attente : elles pesent 172 Ko a elles toutes, la
- * ou une seule image IA compressee en pese 200. Le jour ou une vraie photo
- * ou une image IA est deposee sous le meme identifiant en .webp, elle passe
- * devant toute seule — rien a supprimer, rien a reconfigurer.
- */
+/** Extensions acceptees, par ordre de preference. */
 export const EXTENSIONS = ['avif', 'webp', 'jpg', 'jpeg', 'png', 'svg'];
 
 const DOSSIER = join(PUBLIC, 'images', 'formations');
@@ -48,31 +40,61 @@ export function imagesManquantes(formations) {
   return formations.filter((f) => !trouverImage(f.id)).map((f) => f.id);
 }
 
+const memoire = new Map();
+
+/** Largeur et hauteur d'un fichier WebP, lues dans son en-tete. */
+export function dimensions(cheminWeb) {
+  if (memoire.has(cheminWeb)) return memoire.get(cheminWeb);
+  const t = Buffer.alloc(30);
+  let d = [1200, 800];
+  try {
+    const f = openSync(join(PUBLIC, cheminWeb), 'r');
+    readSync(f, t, 0, 30, 0);
+    closeSync(f);
+    const genre = t.toString('latin1', 12, 16);
+    if (genre === 'VP8X') d = [t.readUIntLE(24, 3) + 1, t.readUIntLE(27, 3) + 1];
+    else if (genre === 'VP8 ') d = [t.readUInt16LE(26) & 0x3fff, t.readUInt16LE(28) & 0x3fff];
+    else if (genre === 'VP8L') {
+      const b = t.readUInt32LE(21);
+      d = [(b & 0x3fff) + 1, ((b >> 14) & 0x3fff) + 1];
+    }
+  } catch { /* fichier absent : les dimensions par defaut suffisent */ }
+  memoire.set(cheminWeb, d);
+  return d;
+}
+
+/**
+ * Image en deux tailles : le telephone telecharge la petite.
+ * @param {string} base    chemin sans extension, sous public/images/
+ * @param {string} prefixe '' ou '../'
+ * @param {object} o       { alt, classe, sizes, priorite, style }
+ */
+export function imageDouble(base, prefixe = '', o = {}) {
+  const grande = `images/${base}.webp`;
+  const petite = `images/${base}-carte.webp`;
+  const [l, h] = dimensions(grande);
+  const deux = existsSync(join(PUBLIC, petite));
+  const jeu = deux
+    ? ` srcset="${prefixe}${petite} ${dimensions(petite)[0]}w, ${prefixe}${grande} ${l}w" sizes="${o.sizes || '100vw'}"`
+    : '';
+  const charge = o.priorite ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"';
+  return `<img${o.classe ? ` class="${o.classe}"` : ''} src="${prefixe}${deux ? petite : grande}"${jeu}
+             width="${l}" height="${h}" alt="${esc(o.alt || '')}"${charge}${o.style ? ` style="${o.style}"` : ''}>`;
+}
+
 /**
  * Rend le visuel d'une formation.
  * @param {object} f       formation
  * @param {string} prefixe prefixe de chemin ('' ou '../')
- * @param {object} options { classe, priorite }
+ * @param {object} o       { alt, classe, sizes, priorite, style }
  */
-export function visuel(f, prefixe = '', options = {}) {
-  const { classe = 'visuel', priorite = false } = options;
+export function visuel(f, prefixe = '', o = {}) {
   const src = trouverImage(f.id);
-  const alt = `${f.nomCourt} — ${f.categorie}`;
-
+  const alt = o.alt ?? parcours.images?.[f.id] ?? `${f.nomCourt} — ${f.categorie}`;
   if (!src) {
-    // Remplacement volontairement sobre et lisible, pas un placeholder gris
-    return `<div class="${classe} visuel-attente" role="img" aria-label="${esc(alt)}">
-        <span class="visuel-attente-cat">${esc(f.categorie)}</span>
-        <span class="visuel-attente-nom">${esc(f.nomCourt)}</span>
-      </div>`;
+    return `<span class="visuel-attente"${alt ? ` role="img" aria-label="${esc(alt)}"` : ''}>${esc(f.nomCourt)}</span>`;
   }
-
-  const chargement = priorite
-    ? ' fetchpriority="high"'
-    : ' loading="lazy" decoding="async"';
-
-  return `<div class="${classe}">
-      <img src="${prefixe}${src}" alt="${esc(alt)}"
-           width="1200" height="675"${chargement}>
-    </div>`;
+  if (src.endsWith('.webp')) return imageDouble(`formations/${f.id}`, prefixe, { ...o, alt });
+  const charge = o.priorite ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"';
+  return `<img${o.classe ? ` class="${o.classe}"` : ''} src="${prefixe}${src}" width="1200" height="800" alt="${esc(alt)}"${charge}>`;
 }
