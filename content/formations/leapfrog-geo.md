@@ -179,6 +179,10 @@ Classique si vous êtes autonome et curieux, et que vous voulez d'abord évaluer
 
 Oui. Vous ne payez que la différence.
 
+### Cette formation va-t-elle jusqu'à l'estimation des ressources ?
+
+Non. Elle est consacrée à la modélisation géologique : vous repartez avec un modèle contrôlé, que l'on peut exporter vers un logiciel d'estimation. Pour aller jusqu'au krigeage, au modèle de blocs et au rapport de ressources, voyez [Leapfrog Geo et Edge](leapfrog-geo-edge.html), une formation distincte.
+
 ### Leapfrog ou Surpac pour modéliser ?
 
 Leapfrog est nettement plus rapide et plus confortable pour la modélisation géologique. Surpac reste incontournable pour l'estimation et le design minier. Les deux coexistent dans la plupart des sociétés — et c'est pour cela que nous enseignons les deux.
