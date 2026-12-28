@@ -376,8 +376,9 @@
   /* ── rappel de la formation choisie ───────────────────────────── */
   const rappel = un('#rappel');
   const donnees = un('#donnees-formations');
+  const fiches = donnees ? JSON.parse(donnees.textContent) : {};
+  const majuscule = (t) => t.charAt(0).toUpperCase() + t.slice(1);
   if (select && rappel && donnees) {
-    const fiches = JSON.parse(donnees.textContent);
     const image = un('#rappel-image img');
     const defaut = {
       src: image.getAttribute('src'), nom: un('#rappel-nom').textContent, texte: un('#rappel-texte').textContent,
@@ -390,7 +391,7 @@
       image.src = f ? 'images/formations/' + select.value + '-carte.webp' : defaut.src;
       un('#rappel-nom').textContent = f ? f.n : defaut.nom;
       un('#rappel-texte').textContent = f ? f.a : defaut.texte;
-      un('#rappel-faits').textContent = f ? f.d + '. ' + f.v + '.' : '';
+      un('#rappel-faits').textContent = f ? majuscule(f.d) + '. ' + majuscule(f.v) + '.' : '';
       prix.hidden = !f;
       if (f) {
         un('strong', prix).textContent = f.p;
@@ -434,6 +435,25 @@
     champ.focus();
     champ.setAttribute('aria-invalid', 'true');
   }
+  // demande non confirmee : le dire, et ouvrir WhatsApp avec le message deja ecrit
+  function refus(texte) {
+    const fiche = fiches[form.formation.value];
+    const lien = document.createElement('a');
+    const dessin = un('.wa-flottant .ico');
+    lien.className = 'btn btn-wa';
+    lien.target = '_blank';
+    lien.rel = 'noopener';
+    lien.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent('Bonjour CSA. '
+      + (fiche ? "Je souhaite m'inscrire à la formation «\u00a0" + fiche.n + '\u00a0».'
+        : "J'ai une demande à vous adresser.")
+      + " Le formulaire du site n'a pas pu la transmettre.");
+    lien.textContent = 'Envoyer sur WhatsApp';
+    if (dessin) lien.prepend(dessin.cloneNode(true));
+    bouton.disabled = false;
+    bouton.textContent = 'Envoyer ma demande';
+    afficher(texte, 'erreur');
+    msg.append(lien);
+  }
 
   form.addEventListener('input', (e) => { e.target.removeAttribute('aria-invalid'); avancer(); });
   form.addEventListener('change', avancer);
@@ -472,18 +492,27 @@
 
     bouton.disabled = true;
     bouton.textContent = 'Envoi en cours…';
+    msg.className = 'form-message';
 
+    // le script Google recopie ce nom dans la feuille et dans les e-mails :
+    // un code comme « leapfrog-geo » n'y dirait rien a la personne inscrite
+    const fiche = fiches[form.formation.value];
     const data = new FormData(form);
+    if (fiche) data.set('formation', fiche.n);
     data.append('page', window.location.pathname);
     data.append('dateEnvoi', new Date().toISOString());
 
+    // le script repond { ok: false, erreur } quand il refuse : la demande peut
+    // alors etre perdue, donc on ne remercie jamais sans son accord
     fetch(url, { method: 'POST', body: data })
-      .then(() => { window.location.href = 'merci.html'; })
-      .catch(() => {
-        bouton.disabled = false;
-        bouton.textContent = 'Envoyer ma demande';
-        afficher("L'envoi a échoué. Écrivez-nous sur WhatsApp au " + tel
-          + ', nous traiterons votre demande.', 'erreur');
-      });
+      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error(r.erreur);
+        window.location.href = 'merci.html';
+      })
+      .catch((e) => refus(e.message === 'trop_de_requetes'
+        ? "Beaucoup de demandes arrivent en même temps et la vôtre n'est pas passée. "
+          + 'Réessayez dans une minute, ou envoyez-la sur WhatsApp.'
+        : "Votre demande n'a pas pu être confirmée. Réessayez, ou envoyez-la sur WhatsApp."));
   });
 })();
