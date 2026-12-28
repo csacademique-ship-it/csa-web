@@ -26,7 +26,7 @@ enregistrez un fichier — rechargez la page pour voir le résultat.
 | `npm run dev` | Serveur local + reconstruction automatique |
 | `npm run build` | Construit le site dans `dist/` |
 | `npm run check` | Vérifie balises, liens, référencement, règles métier |
-| `npm test` | 47 tests automatiques |
+| `npm test` | 51 tests automatiques |
 | `npm run verify` | Les trois précédentes à la suite — **à lancer avant chaque mise en ligne** |
 | `npm run nouvelle-formation -- mon-id` | Crée une fiche formation à remplir |
 | `npm run clean` | Supprime `dist/` |
@@ -65,7 +65,7 @@ csa-web/
 │   ├── nouvelle-formation.mjs   création d'une fiche
 │   └── migrate-from-legacy.py   migration ponctuelle (historique)
 │
-├── tests/                   ← 47 tests, dont les règles métier CSA
+├── tests/                   ← 51 tests, dont les règles métier CSA
 ├── docs/                    ← LA DOCUMENTATION — commencez par là
 ├── server/apps-script/      ← backend du formulaire (Google Apps Script)
 └── dist/                    ← généré, jamais versionné
