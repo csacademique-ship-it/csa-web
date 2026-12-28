@@ -10,14 +10,16 @@
 import { esc, chaque } from '../lib/html.mjs';
 import { enligne } from '../lib/markdown.mjs';
 import { milliers, lienWhatsApp } from '../lib/format.mjs';
+import { familleDe } from '../lib/parcours.mjs';
 import { page } from '../components/layout.mjs';
-import { temoignages, filAriane, listeCoches } from '../components/blocs.mjs';
+import { temoignages, filAriane, listeCoches, livre, strates, appelFinal } from '../components/blocs.mjs';
+import { icone } from '../components/icones.mjs';
 
 /** Un livre numerique par guide, avec son offre, pour les moteurs de recherche. */
 function schemaGuides(guides, site) {
   const base = site.domaine ? `https://${site.domaine}/` : '';
   const livres = guides.map((g) => {
-    const livre = {
+    const donnees = {
       '@context': 'https://schema.org',
       '@type': 'Book',
       name: g.nom,
@@ -34,8 +36,8 @@ function schemaGuides(guides, site) {
         availability: 'https://schema.org/InStock',
       },
     };
-    if (base) livre.image = `${base}images/guides/${g.couverture}`;
-    return livre;
+    if (base) donnees.image = `${base}images/guides/${g.couverture}`;
+    return donnees;
   });
   return `<script type="application/ld+json">${JSON.stringify(livres)}</script>`;
 }
@@ -45,8 +47,8 @@ function ficheGuide(g, contenu) {
   const formation = formations.find((f) => f.id === g.formation);
 
   const donnees = g.donnees ? `
-          <aside class="encadre guide-donnees">
-            <p class="encadre-titre">Les données d'exercice</p>
+          <aside class="guide-donnees">
+            <h3>Les données d'exercice</h3>
             <p>${enligne(g.donnees)}</p>${g.messageDonnees ? `
             <p><a href="${lienWhatsApp(site.whatsapp, g.messageDonnees)}"
                   target="_blank" rel="noopener">Demander les données sur WhatsApp</a></p>` : ''}
@@ -58,32 +60,30 @@ function ficheGuide(g, contenu) {
             ${esc(formation.nomCourt)}</a></p>` : '';
 
   return `
-      <article class="guide" id="${esc(g.id)}">
-        <a class="guide-couverture" href="${esc(g.lien)}" target="_blank" rel="noopener"
-           aria-label="${esc(g.nomCourt)} sur la boutique CSA SkillStore">
-          <img src="images/guides/${esc(g.couverture)}" alt="Couverture du ${esc(g.nom)}"
-               width="600" height="848" loading="lazy" decoding="async">
-        </a>
-        <div class="guide-corps">
-          <p class="surtitre">${esc(g.logiciel)}</p>
-          <h2>${esc(g.nomCourt)}</h2>
-          <p class="guide-titre-long">${esc(g.nom)}</p>
-          <p class="guide-accroche">${enligne(g.accroche)}</p>
-          ${listeCoches(g.contenu)}
-          <p class="guide-meta">${esc(g.pages)} pages · PDF en français ·
-            auteur&nbsp;: ${esc(g.auteur)}<br>${esc(g.projet)}</p>
-          <div class="guide-achat">
-            <p class="guide-prix">${milliers(g.prix)} FCFA
-              <small>paiement unique · PDF reçu juste après le paiement</small></p>
-            <a href="${esc(g.lien)}" class="btn btn-primaire btn-large"
-               target="_blank" rel="noopener">Acheter le guide</a>
-          </div>
-          <p class="guide-apercu">Sur la boutique, les premières pages se
-            feuillettent gratuitement avant l'achat.</p>
-          ${donnees}
-          ${suite}
+  <section class="guide" id="${esc(g.id)}" data-f="${formation ? familleDe(formation.id).id : 'model'}">
+    <div class="conteneur guide-grille">
+      <a class="guide-couverture" href="${esc(g.lien)}" target="_blank" rel="noopener"
+         aria-label="${esc(g.nomCourt)} sur la boutique CSA SkillStore">${livre(g, '', `Couverture du ${g.nom}`)}</a>
+      <div class="guide-corps">
+        <h2>${esc(g.nomCourt)}</h2>
+        <p class="guide-accroche">${enligne(g.accroche)}</p>
+        <dl class="guide-chiffres">
+          <div><dt>pages</dt><dd data-compte>${esc(g.pages)}</dd></div>
+          <div><dt>modules</dt><dd data-compte>${esc(g.modules)}</dd></div>
+          <div><dt>captures annotées</dt><dd data-compte>${esc(g.captures)}</dd></div>
+        </dl>
+        ${listeCoches(g.contenu)}
+        <p class="guide-meta">${esc(g.logiciel)}. ${esc(g.projet)} Auteur&nbsp;: ${esc(g.auteur)}.</p>
+        <div class="guide-achat">
+          <p class="ticket"><strong>${milliers(g.prix)} FCFA</strong><span>paiement unique, PDF reçu juste après</span></p>
+          <a href="${esc(g.lien)}" class="btn btn-jaune btn-large" target="_blank" rel="noopener">Acheter le guide</a>
         </div>
-      </article>`;
+        <p class="guide-apercu">Sur la boutique, les premières pages se feuillettent gratuitement avant l'achat.</p>
+        ${donnees}
+        ${suite}
+      </div>
+    </div>
+  </section>`;
 }
 
 export function pageGuides(contenu) {
@@ -111,69 +111,51 @@ export function pageGuides(contenu) {
   ) : '';
 
   const corps = `
-  <section class="hero">
+  <section class="hero hero-page hero-guides">
+    <div class="topo" aria-hidden="true"></div>
     <div class="conteneur">
-      <h1>Guides pratiques</h1>
-      <p class="hero-accroche">Nos formations, écran par écran, en PDF&nbsp;:
-        chaque fenêtre, chaque paramètre, chaque contrôle. Pour apprendre seul,
-        à votre rythme, ou garder un aide-mémoire à côté du logiciel.</p>
-    </div>
-  </section>
-
-  <div class="conteneur">
-    ${filAriane([['Accueil', 'index.html'], ['Guides pratiques']])}
-  </div>
-
-  <section class="section">
-    <div class="conteneur">
-      <div class="guides-liste">${chaque(guides, (g) => ficheGuide(g, contenu))}
+      ${filAriane([['Accueil', 'index.html'], ['Guides pratiques']])}
+      <div class="hero-page-grille">
+        <div>
+          <h1>Le logiciel d'un côté, le guide de l'autre</h1>
+          <p class="hero-accroche">Nos formations, écran par écran, en PDF&nbsp;: chaque fenêtre, chaque
+            paramètre, chaque contrôle. Pour apprendre seul, ou garder un aide-mémoire sous la main.</p>
+        </div>
+        <div class="etagere" data-parallaxe>${chaque(guides, (g) => `<a href="#${esc(g.id)}" aria-label="${esc(g.nomCourt)}">${livre(g)}</a>`)}</div>
       </div>
     </div>
+    <div data-f="${familleDe(guides[0]?.formation).id}">${strates(8, 'var(--cp)')}</div>
   </section>
+
+  ${chaque(guides, (g) => ficheGuide(g, contenu))}
 
   ${avis}
 
   <section class="section">
     <div class="conteneur">
-      <p class="surtitre">Mode d'emploi</p>
       <h2 class="section-titre">Comment recevoir votre guide</h2>
-      <div class="grille grille-3">
-        <article class="carte">
-          <h3>1. Achetez sur la boutique</h3>
-          <p>Le bouton « Acheter le guide » ouvre CSA SkillStore, notre
-            boutique en ligne. Vous payez une seule fois.</p>
-        </article>
-        <article class="carte">
-          <h3>2. Recevez le PDF</h3>
-          <p>Le lien de téléchargement arrive par e-mail juste après le
-            paiement. Si le fichier demande un mot de passe, c'est le numéro
-            de commande indiqué dans cet e-mail. Vos achats restent aussi sur
-            <a href="https://portal.chariow.com" target="_blank" rel="noopener">portal.chariow.com</a>.</p>
-        </article>
-        <article class="carte">
-          <h3>3. Un souci&nbsp;? Écrivez-nous</h3>
+      <ol class="mission mission-3">
+        <li class="rev"><h3>Achetez sur la boutique</h3>
+          <p>Le bouton « Acheter le guide » ouvre CSA SkillStore, notre boutique en ligne. Vous payez une seule fois.</p></li>
+        <li class="rev"><h3>Recevez le PDF</h3>
+          <p>Le lien de téléchargement arrive par e-mail juste après le paiement. Si le fichier demande un
+            mot de passe, c'est le numéro de commande indiqué dans cet e-mail. Vos achats restent aussi sur
+            <a href="https://portal.chariow.com" target="_blank" rel="noopener">portal.chariow.com</a>.</p></li>
+        <li class="rev"><h3>Un souci&nbsp;? Écrivez-nous</h3>
           <p>Paiement refusé, e-mail introuvable, fichier qui ne s'ouvre pas&nbsp;:
-            <a href="${waAide}" target="_blank" rel="noopener">écrivez-nous sur
-            WhatsApp</a>, nous trouvons une solution ensemble.</p>
-        </article>
-      </div>
+            <a href="${waAide}" target="_blank" rel="noopener">écrivez-nous sur WhatsApp</a>, nous trouvons
+            une solution ensemble.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section class="cta-final">
-    <div class="conteneur">
-      <h2>Une question avant d'acheter&nbsp;?</h2>
-      <p>Dites-nous ce que vous voulez faire avec le logiciel. Nous vous dirons
-        si le guide suffit, ou si une formation accompagnée vous conviendra
-        mieux.</p>
-      <div class="cta-actions">
-        <a href="${waQuestion}" class="btn btn-primaire btn-large"
-           target="_blank" rel="noopener">Poser ma question sur WhatsApp</a>
-        <a href="formations.html" class="btn btn-secondaire btn-large">
-          Voir les formations</a>
-      </div>
-    </div>
-  </section>`;
+${appelFinal({
+    titre: "Une question avant d'acheter&nbsp;?",
+    texte: `Dites-nous ce que vous voulez faire avec le logiciel. Nous vous dirons si le guide suffit, ou si
+          une formation accompagnée vous conviendra mieux.`,
+    actions: `<a href="${waQuestion}" class="btn btn-wa btn-large" target="_blank" rel="noopener">${icone('whatsapp')} Poser ma question</a>
+          <a href="formations.html" class="btn btn-verre btn-large">Voir les formations</a>`,
+  })}`;
 
   return page({
     titre: `Guides pratiques ${listeNoms} en PDF — ${site.nom}`,
@@ -183,6 +165,7 @@ export function pageGuides(contenu) {
     corps,
     schema: schemaGuides(guides, site),
     actif: 'guides',
+    classe: 'page-guides',
     chemin: 'guides.html',
     contenu,
   });

@@ -42,6 +42,12 @@
   [headers.values]
     Cache-Control = "public, max-age=86400"
 
+# Les polices ne changent pour ainsi dire jamais : un mois de cache.
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
 [[headers]]
   for = "/*.html"
   [headers.values]

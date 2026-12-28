@@ -1,22 +1,22 @@
-DEPOSEZ ICI LES IMAGES DES FORMATIONS
-=====================================
+LES IMAGES DES FORMATIONS
+=========================
 
-Une image par formation, nommee avec l'identifiant de la formation :
+Deux fichiers par formation, nommes avec son identifiant :
 
-    leapfrog-geo.webp
-    acp-rstudio.webp
-    geovia-surpac.webp
-    ...
+    leapfrog-geo.webp          la grande, 1200 px de large, moins de 200 Ko
+    leapfrog-geo-carte.webp    la petite,  720 px de large, moins de 110 Ko
 
-Formats acceptes, par ordre de preference : .avif  .webp  .jpg  .jpeg  .png
-Format attendu : 16:9 paysage, 1600 x 900 pixels, moins de 200 Ko.
+Fond transparent, un sujet qui montre ce qu'on fait dans CETTE formation.
+Deux formations n'ont jamais la meme image : un test le verifie.
 
-Les 18 prompts a coller dans votre generateur d'images sont dans :
+La description de chaque image est dans content/parcours.json, cle "images".
 
-    docs/prompts-images-ia.md
+Les fichiers .svg sont les anciennes illustrations, gardees en secours.
+
+Mode d'emploi complet : docs/03-images.md
 
 Apres avoir depose les fichiers :
 
     npm run build
 
-Le build liste les images encore manquantes a chaque execution.
+Le rapport liste ce qui manque encore.

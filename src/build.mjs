@@ -8,19 +8,23 @@
  * Aucune dependance npm. Node 20 ou superieur.
  */
 
-import { rmSync, mkdirSync, writeFileSync, cpSync, statSync, readdirSync }
+import { rmSync, mkdirSync, writeFileSync, cpSync, statSync, readdirSync, existsSync }
   from 'node:fs';
 import { join, dirname } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { RACINE, PUBLIC, DIST } from './lib/chemins.mjs';
 import { chargerContenu } from './lib/content.mjs';
 import { aujourdhui, enLettres } from './lib/format.mjs';
 import { imagesManquantes } from './components/image.mjs';
+import { DEMOS } from './components/demo.mjs';
+import { parcours, familleDe } from './lib/parcours.mjs';
 import { pageFormation } from './pages/formation.mjs';
 import { pageInscription } from './pages/inscription.mjs';
 import { pageGuides } from './pages/guides.mjs';
+import { pageAccueil } from './pages/accueil.mjs';
+import { pageCatalogue } from './pages/catalogue.mjs';
 import {
-  pageAccueil, pageCatalogue, pageServices, pageAPropos, pageMentions,
-  pageMerci,
+  pageServices, pageAPropos, pageMentions, pageMerci, pageIntrouvable,
 } from './pages/institutionnelles.mjs';
 
 const silencieux = process.argv.includes('--quiet');
@@ -98,6 +102,7 @@ export function construire() {
   ecrire(fichiers, 'inscription.html', pageInscription(contenu));
   ecrire(fichiers, 'merci.html', pageMerci(contenu));
   ecrire(fichiers, 'mentions.html', pageMentions(contenu));
+  ecrire(fichiers, '404.html', pageIntrouvable(contenu));
 
   // 3. une page par formation
   for (const f of formations) {
@@ -161,7 +166,7 @@ export function controles(contenu) {
   }
 
   if (!temoignages.length) {
-    alertes.push('AUCUN temoignage collecte -> emplacement visible affiche');
+    alertes.push('AUCUN temoignage collecte -> section masquee');
   }
 
   if (!site.urlFormulaire || site.urlFormulaire.startsWith('REMPLACER')) {
@@ -185,15 +190,34 @@ export function controles(contenu) {
       + `-> bloc de remplacement affiche.\n`
       + `        Deposez les images dans public/images/formations/ :\n`
       + sansImage.map((id) => `        - ${id}.webp`).join('\n')
-      + `\n        Prompts prets a l'emploi : docs/prompts-images-ia.md`);
+      + `\n        Mode d'emploi : docs/03-images.md`);
   } else {
     ok.push(`${formations.length} visuels presents`);
+  }
+
+  // ce qui rend une fiche complete ; rien de cela n'empeche de publier
+  const nouveautes = formations.filter((f) => f.nouveau).length;
+  if (nouveautes * 3 > formations.length) {
+    ok.push(`pastille « Nouveau » masquee : ${nouveautes} formations sur `
+      + `${formations.length} la portent (retirez "nouveau" des plus anciennes)`);
+  }
+  const oublis = formations.flatMap((f) => [
+    familleDe(f.id).formations.includes(f.id) ? '' : 'famille (content/parcours.json)',
+    parcours.images?.[f.id] ? '' : 'description de l\'image (content/parcours.json)',
+    existsSync(join(PUBLIC, 'images', 'formations', `${f.id}-carte.webp`)) ? '' : 'petite image -carte.webp',
+    existsSync(join(PUBLIC, 'images', 'partage', `${f.id}.jpg`)) ? '' : 'image de partage',
+    DEMOS[f.id] ? '' : 'demonstration (src/components/demo.mjs)',
+  ].filter(Boolean).map((quoi) => `        - ${f.id} : ${quoi}`));
+  if (oublis.length) {
+    alertes.push(`${oublis.length} element(s) a completer :\n${oublis.join('\n')}`);
+  } else {
+    ok.push('chaque formation a sa famille, son image, son apercu de partage et sa demonstration');
   }
 
   return { ok, alertes };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     const { contenu } = construire();
     const { ok, alertes } = controles(contenu);

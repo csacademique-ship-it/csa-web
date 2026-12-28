@@ -297,6 +297,11 @@ export function chargerContenu() {
     (a, b) => rang(a) - rang(b) || a.nomCourt.localeCompare(b.nomCourt, 'fr'),
   );
 
+  // La pastille « Nouveau » n'informe que si elle reste rare : quand plus d'un
+  // tiers du catalogue est marque nouveau, elle ne s'affiche nulle part.
+  const rare = formations.filter((f) => f.nouveau).length * 3 <= formations.length;
+  for (const f of formations) f.pastilleNouveau = Boolean(f.nouveau && rare);
+
   // Regroupement par categorie, dans l'ordre d'apparition
   const categories = [];
   for (const f of formations) {

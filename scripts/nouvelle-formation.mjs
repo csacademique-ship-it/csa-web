@@ -153,9 +153,12 @@ console.log(`
 
   Étapes suivantes
     1. Remplissez le fichier (VSCode : Ctrl+P puis ${id}.md)
-    2. Déposez le visuel : public/images/formations/${id}.webp
-       Prompt à utiliser : docs/prompts-images-ia.md
-    3. npm run build
-    4. Ajustez le nombre de formations dans content/site.json si besoin —
+    2. Rangez-la dans une famille : content/parcours.json, clé « familles ».
+       C'est la famille qui lui donne sa couleur et sa place au catalogue.
+    3. Déposez son image : public/images/formations/${id}.webp
+       et décrivez-la dans content/parcours.json, clé « images »
+       (mode d'emploi : docs/03-images.md)
+    4. npm run build : le rapport dit ce qui manque encore
+    5. Ajustez le nombre de formations dans content/site.json —
        le build vous préviendra en cas d'incohérence
 `);
