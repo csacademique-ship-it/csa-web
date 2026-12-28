@@ -11,6 +11,7 @@
  */
 
 import { createServer } from 'node:http';
+import { spawn } from 'node:child_process';
 import { readFileSync, existsSync, statSync, watch } from 'node:fs';
 import { join, extname } from 'node:path';
 import { RACINE, DIST, CONTENU, PUBLIC } from '../src/lib/chemins.mjs';
@@ -31,6 +32,7 @@ const TYPES = {
   '.avif': 'image/avif',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
 };
 
 let occupe = false;
@@ -40,10 +42,15 @@ async function rebatir(raison) {
   if (occupe) { enAttente = true; return; }
   occupe = true;
   try {
-    // import horodate : contourne le cache de modules de Node
-    const mod = await import(`../src/build.mjs?t=${Date.now()}`);
+    // un processus neuf a chaque fois : Node garde sinon l'ancienne version
+    // des pages et des composants en memoire
     const debut = Date.now();
-    mod.construire();
+    await new Promise((fini, rate) => {
+      const p = spawn(process.execPath, [join(RACINE, 'src', 'build.mjs'), '--quiet'],
+        { stdio: ['ignore', 'ignore', 'inherit'] });
+      p.on('exit', (code) => (code ? rate(new Error('voir le message ci-dessus')) : fini()));
+      p.on('error', rate);
+    });
     console.log(`  reconstruit en ${Date.now() - debut} ms  (${raison})`);
   } catch (e) {
     console.error(`\n  ERREUR DE BUILD\n  ${e.message}\n`);
@@ -78,9 +85,10 @@ createServer((req, res) => {
   }
 
   if (!existsSync(fichier) || statSync(fichier).isDirectory()) {
+    // meme comportement que Netlify : la page 404.html du site
+    const absente = join(DIST, '404.html');
     res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-    res.end('<h1>404</h1><p>Page introuvable. '
-      + '<a href="/">Retour a l\'accueil</a></p>');
+    res.end(existsSync(absente) ? readFileSync(absente) : '<h1>404</h1>');
     return;
   }
 
