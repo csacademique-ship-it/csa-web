@@ -16,6 +16,7 @@ import { PUBLIC } from '../src/lib/chemins.mjs';
 import { parcours, voisines } from '../src/lib/parcours.mjs';
 import { trouverImage } from '../src/components/image.mjs';
 import { DEMOS } from '../src/components/demo.mjs';
+import { versionnerImages } from '../src/build.mjs';
 
 const { formations } = chargerContenu();
 const ids = new Set(formations.map((f) => f.id));
@@ -100,6 +101,19 @@ test('les images restent legeres pour les telephones', () => {
                 `${dossier}/${nom(id)} pese ${Math.round(poids)} Ko (limite : ${ko} Ko)`);
     }
   }
+});
+
+test('une image remplacee change d\'adresse : personne ne voit plus l\'ancienne', () => {
+  const [{ id }] = formations;
+  const nom = `images/formations/${id}`;
+  const html = versionnerImages(`<img src="../${nom}.webp" `
+    + `srcset="../${nom}-carte.webp 720w, ../${nom}.webp 1200w">`);
+  const marques = [...html.matchAll(/\.webp\?v=([0-9a-f]{8})[" ]/g)].map((m) => m[1]);
+  assert.equal(marques.length, 3, html);
+  assert.equal(marques[0], marques[2], 'le meme fichier doit garder la meme adresse');
+  assert.notEqual(marques[0], marques[1], 'deux fichiers, deux empreintes');
+  assert.equal(versionnerImages(html), html, 'une adresse deja marquee ne change plus');
+  assert.equal(versionnerImages('images/formations/absente.webp'), 'images/formations/absente.webp');
 });
 
 test('demonstrations : chaque script existe et sert a une formation', () => {

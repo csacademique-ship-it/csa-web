@@ -41,6 +41,13 @@ Rien ne casse :
 Le rapport du build (`npm run build`) dit ce qui manque, formation par
 formation. Un test refuse que **deux formations partagent la même image**.
 
+### Remplacer une image
+
+Déposez la nouvelle **sous le même nom**. Le build ajoute à chaque adresse une
+empreinte du fichier (`qgis-pro.webp?v=1a2b3c4d`) : les visiteurs voient la
+nouvelle image tout de suite, même s'ils avaient l'ancienne en mémoire. Seule la
+vignette du formulaire d'inscription peut attendre un jour.
+
 > Les fichiers `.svg` du même dossier sont les anciennes illustrations. Ils ne
 > servent plus que de secours, si l'image d'une formation disparaissait.
 

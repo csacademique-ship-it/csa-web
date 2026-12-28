@@ -8,7 +8,8 @@
  * Aucune dependance npm. Node 20 ou superieur.
  */
 
-import { rmSync, mkdirSync, writeFileSync, cpSync, statSync, readdirSync, existsSync }
+import { createHash } from 'node:crypto';
+import { rmSync, mkdirSync, readFileSync, writeFileSync, cpSync, statSync, readdirSync, existsSync }
   from 'node:fs';
 import { join, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -29,6 +30,26 @@ import {
 
 const silencieux = process.argv.includes('--quiet');
 const log = (...a) => { if (!silencieux) console.log(...a); };
+
+/**
+ * Ajoute a chaque image l'empreinte de son contenu : « photo.webp?v=1a2b3c4d ».
+ *
+ * Le navigateur d'un visiteur garde les images un jour (netlify.toml). Sans
+ * empreinte, une image remplacee sous le meme nom s'affichait encore dans son
+ * ancienne version. Avec elle, l'adresse change en meme temps que le fichier :
+ * la nouvelle image apparait aussitot, et le cache reste utile.
+ */
+export function versionnerImages(html, connues = new Map()) {
+  return html.replace(/images\/[\w./-]+\.(?:webp|png|jpe?g|svg)(?![\w?])/g, (image) => {
+    if (!connues.has(image)) {
+      const source = join(PUBLIC, image);
+      connues.set(image, existsSync(source)
+        ? `?v=${createHash('sha1').update(readFileSync(source)).digest('hex').slice(0, 8)}`
+        : '');
+    }
+    return image + connues.get(image);
+  });
+}
 
 function ecrire(fichiers, chemin, contenu) {
   const complet = join(DIST, chemin);
@@ -92,21 +113,23 @@ export function construire() {
   cpSync(PUBLIC, DIST, { recursive: true });
 
   const fichiers = [];
+  const images = new Map(); // empreintes deja calculees pendant ce build
+  const page = (chemin, html) => ecrire(fichiers, chemin, versionnerImages(html, images));
 
   // 2. pages institutionnelles
-  ecrire(fichiers, 'index.html', pageAccueil(contenu));
-  ecrire(fichiers, 'formations.html', pageCatalogue(contenu));
-  ecrire(fichiers, 'guides.html', pageGuides(contenu));
-  ecrire(fichiers, 'services.html', pageServices(contenu));
-  ecrire(fichiers, 'a-propos.html', pageAPropos(contenu));
-  ecrire(fichiers, 'inscription.html', pageInscription(contenu));
-  ecrire(fichiers, 'merci.html', pageMerci(contenu));
-  ecrire(fichiers, 'mentions.html', pageMentions(contenu));
-  ecrire(fichiers, '404.html', pageIntrouvable(contenu));
+  page('index.html', pageAccueil(contenu));
+  page('formations.html', pageCatalogue(contenu));
+  page('guides.html', pageGuides(contenu));
+  page('services.html', pageServices(contenu));
+  page('a-propos.html', pageAPropos(contenu));
+  page('inscription.html', pageInscription(contenu));
+  page('merci.html', pageMerci(contenu));
+  page('mentions.html', pageMentions(contenu));
+  page('404.html', pageIntrouvable(contenu));
 
   // 3. une page par formation
   for (const f of formations) {
-    ecrire(fichiers, `formations/${f.id}.html`, pageFormation(f, contenu));
+    page(`formations/${f.id}.html`, pageFormation(f, contenu));
   }
 
   // 4. fichiers techniques
