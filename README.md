@@ -1,7 +1,7 @@
 # CSA — site web
 
 Site vitrine et tunnel de vente de **Consulting Sciences Academy**.
-18 formations, 25 pages, aucune dépendance à installer.
+21 formations, 30 pages, aucune dépendance à installer.
 
 ---
 
@@ -26,7 +26,7 @@ enregistrez un fichier — rechargez la page pour voir le résultat.
 | `npm run dev` | Serveur local + reconstruction automatique |
 | `npm run build` | Construit le site dans `dist/` |
 | `npm run check` | Vérifie balises, liens, référencement, règles métier |
-| `npm test` | 32 tests unitaires |
+| `npm test` | 47 tests automatiques |
 | `npm run verify` | Les trois précédentes à la suite — **à lancer avant chaque mise en ligne** |
 | `npm run nouvelle-formation -- mon-id` | Crée une fiche formation à remplir |
 | `npm run clean` | Supprime `dist/` |
@@ -39,7 +39,8 @@ enregistrez un fichier — rechargez la page pour voir le résultat.
 csa-web/
 ├── content/                 ← TOUT LE CONTENU. C'est ici qu'on écrit.
 │   ├── site.json                identité CSA, chiffres, piliers, contacts
-│   ├── formations/*.md          une fiche par formation (18)
+│   ├── formations/*.md          une fiche par formation (21)
+│   ├── parcours.json            familles, métiers, logiciels, textes des images
 │   ├── references.json          clients institutionnels
 │   ├── temoignages.json         vide tant que rien n'est collecté
 │   ├── guides.json              guides pratiques en PDF et avis des lecteurs
@@ -47,8 +48,10 @@ csa-web/
 │
 ├── public/                  ← FICHIERS SERVIS TELS QUELS
 │   ├── assets/css/csa.css       feuille de style unique
-│   ├── assets/js/csa.js         comportements (menu, accordéons, formulaire)
-│   └── images/formations/       ← LES IMAGES IA VONT ICI
+│   ├── assets/js/               menu, formulaire, maquette 3D, démonstrations
+│   ├── fonts/                   les deux polices du site, et leur licence
+│   ├── images/formations/       une image par formation, en deux tailles
+│   └── images/partage/          les aperçus WhatsApp, Facebook, LinkedIn
 │
 ├── src/                     ← LE MOTEUR. À ne toucher que pour changer
 │   ├── build.mjs                point d'entrée du build
@@ -62,7 +65,7 @@ csa-web/
 │   ├── nouvelle-formation.mjs   création d'une fiche
 │   └── migrate-from-legacy.py   migration ponctuelle (historique)
 │
-├── tests/                   ← 32 tests, dont les règles métier CSA
+├── tests/                   ← 47 tests, dont les règles métier CSA
 ├── docs/                    ← LA DOCUMENTATION — commencez par là
 ├── server/apps-script/      ← backend du formulaire (Google Apps Script)
 └── dist/                    ← généré, jamais versionné
@@ -80,7 +83,7 @@ csa-web/
 | [docs/01-demarrage.md](docs/01-demarrage.md) | Installer Node, ouvrir le projet, premières commandes |
 | [docs/02-modifier-le-contenu.md](docs/02-modifier-le-contenu.md) | Changer un texte, un tarif, ajouter une formation |
 | [docs/03-images.md](docs/03-images.md) | Le système d'images |
-| [docs/prompts-images-ia.md](docs/prompts-images-ia.md) | **Les 18 prompts à coller dans votre générateur d'images** |
+| [docs/prompts-images-ia.md](docs/prompts-images-ia.md) | Archive : prompts des premières illustrations |
 | [docs/04-deploiement.md](docs/04-deploiement.md) | Mettre en ligne, brancher le formulaire |
 | [docs/05-architecture.md](docs/05-architecture.md) | Comment le moteur fonctionne |
 | [docs/06-github-et-netlify.md](docs/06-github-et-netlify.md) | **Envoyer le projet sur GitHub et publier — pas à pas** |
@@ -99,7 +102,7 @@ contournées par inadvertance.
 2. **Aucune référence client sans accord écrit n'est nommée.** Le champ
    `accord: false` déclenche l'anonymisation automatique.
 3. **Le nombre de formations annoncé est recompté à chaque build.** Impossible
-   d'afficher « neuf formations » sur une page qui en liste dix-huit.
+   d'afficher « neuf formations » sur une page qui en liste vingt et une.
 
 Un quatrième garde-fou concerne les logiciels propriétaires : un test échoue
 si une formation ISATIS, Surpac, Vulcan, Datamine, Leapfrog ou ArcGIS ne
@@ -111,12 +114,13 @@ déclare pas explicitement que **CSA ne fournit pas de licence**.
 
 | Élément | État |
 |---|---|
-| Contenu des 18 formations | Complet |
-| Pages générées | 25, 0 lien cassé |
-| Tests | 32 / 32 |
-| **Images des formations** | **0 / 18 — à générer, voir `docs/prompts-images-ia.md`** |
-| Témoignages | 0 collecté — emplacement visible affiché |
-| URL du formulaire | Non configurée — repli WhatsApp actif |
+| Contenu des 21 formations | Complet |
+| Pages générées | 30, 0 lien cassé |
+| Tests | 47 / 47 |
+| Images des formations | 21 / 21, chacune différente |
+| Démonstrations interactives | 21 / 21 |
+| Témoignages | 0 collecté — section masquée en attendant |
+| URL du formulaire | Configurée (Google Apps Script) |
 | Accord des 4 établissements de Bafoussam | À obtenir |
 
 ---
