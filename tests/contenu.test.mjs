@@ -15,6 +15,7 @@ import { join } from 'node:path';
 import { chargerContenu } from '../src/lib/content.mjs';
 import { PUBLIC } from '../src/lib/chemins.mjs';
 import { prixAffiche } from '../src/lib/format.mjs';
+import { pageFormation } from '../src/pages/formation.mjs';
 
 const contenu = chargerContenu();
 const {
@@ -75,13 +76,30 @@ test('REGLE METIER : une reference sans accord ecrit reste anonyme', () => {
   }
 });
 
-test('REGLE METIER : aucun temoignage fabrique', () => {
-  // La liste peut etre vide — c'est meme l'etat attendu tant qu'aucun
-  // temoignage n'a ete collecte. En revanche, toute entree presente doit
-  // etre complete, pour qu'on sache d'ou elle vient.
+test('REGLE METIER : un temoignage est complet et ne nomme personne', () => {
+  // La liste peut etre vide. Toute entree presente dit de quelle formation
+  // elle parle ; le pays tient lieu de nom, ou « Un apprenant ».
+  const admis = new Set(['texte', 'formation', 'pays', 'codePays', 'profil',
+    'date', 'source', 'auteur', 'role', 'initiales']);
+  const ids = new Set(formations.map((f) => f.id));
   for (const t of temoignages) {
-    assert.ok(t.texte && t.auteur && t.role,
+    for (const cle of Object.keys(t)) {
+      assert.ok(admis.has(cle), `temoignage : champ « ${cle} » interdit`);
+    }
+    assert.ok(t.texte && ids.has(t.formation),
               'temoignage incomplet dans content/temoignages.json');
+    assert.doesNotMatch(t.texte, /@|\d{6,}/,
+                        'temoignage : une adresse ou un numero dans le texte');
+    assert.equal(t.auteur, t.pays || 'Un apprenant');
+    assert.equal(t.initiales, t.codePays || '');
+  }
+});
+
+test('un temoignage ne parait que sur la page de sa formation', () => {
+  for (const f of formations) {
+    const attendu = temoignages.filter((t) => t.formation === f.id).length;
+    const cartes = pageFormation(f, contenu).split('class="avis rev avis-cours"').length - 1;
+    assert.equal(cartes, attendu, `${f.id} : ${cartes} temoignage(s) affiche(s)`);
   }
 });
 
