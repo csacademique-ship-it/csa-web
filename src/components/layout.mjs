@@ -75,6 +75,7 @@ function pied(prefixe, site) {
             <li><a href="${prefixe}guides.html">Guides pratiques en PDF</a></li>
             <li><a href="${prefixe}services.html">Nos services</a></li>
             <li><a href="${prefixe}a-propos.html">Qui sommes-nous</a></li>
+            <li><a href="${prefixe}formateurs.html">Nos formateurs</a></li>
             <li><a href="${prefixe}inscription.html">Formulaire d'inscription</a></li>
             <li><a href="${prefixe}mentions.html">Mentions légales</a></li>
           </ul>
