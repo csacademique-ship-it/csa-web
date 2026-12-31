@@ -76,7 +76,8 @@ function sectionGuide(f, contenu) {
 }
 
 export function pageFormation(f, contenu) {
-  const { site, formations, temoignages: avis } = contenu;
+  const { site, formations } = contenu;
+  const avis = contenu.temoignages.filter((t) => t.formation === f.id);
   const fam = familleDe(f.id);
   const prix = prixAffiche(f);
   const note = legendePrix(f);
@@ -201,7 +202,7 @@ export function pageFormation(f, contenu) {
     </div>
   </section>
 
-  ${temoignages(avis, 'Ils ont suivi cette formation')}
+  ${temoignages(avis, avis.length > 1 ? 'Ils ont suivi cette formation' : 'Un apprenant en parle')}
   ${sectionGuide(f, contenu)}
 
   <section class="section section-pale">

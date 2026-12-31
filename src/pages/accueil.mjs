@@ -218,15 +218,18 @@ export function pageAccueil(contenu) {
     </div>
   </section>` : '';
 
-  // Tant qu'aucun apprenant n'a donne de temoignage sur une formation, la
-  // place revient aux avis des lecteurs des guides, presentes comme tels.
-  const sectionAvis = (!avis.length && avisGuides.length)
-    ? temoignages(avisGuides, 'Les lecteurs de nos guides en parlent', {
+  // Les apprenants d'abord, puis les lecteurs des guides : chaque carte dit
+  // de quelle formation ou de quel guide elle parle.
+  const sectionAvis = temoignages(
+    [...avis, ...avisGuides],
+    avis.length ? 'Ils ont appris avec nous' : 'Les lecteurs de nos guides en parlent',
+    {
       classe: 'section',
-      intro: 'Avis reçus en novembre 2026, recopiés mot pour mot. Nous ne publions '
-        + 'jamais le nom de nos lecteurs, seulement leur pays et leur profil.',
-    })
-    : temoignages(avis, "Ils l'ont suivie", { classe: 'section' });
+      liens: true,
+      intro: 'Des messages reçus, recopiés mot pour mot. Nous ne publions jamais le nom '
+        + 'de nos apprenants ni de nos lecteurs.',
+    },
+  );
 
   const corps = `${ouverture(contenu)}
 ${tableauLogiciels()}
