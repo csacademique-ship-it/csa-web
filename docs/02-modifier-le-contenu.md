@@ -255,26 +255,37 @@ courte sur l'accueil et la page À propos.
 
 ## Ajouter un témoignage
 
-`content/temoignages.json` est **vide à dessein** : aucun témoignage n'a
-encore été collecté, et le site affiche un emplacement réservé plutôt qu'un
-faux avis.
+Les messages d'apprenants sont dans `content/temoignages.json`. Chacun paraît
+sur l'accueil, avant les avis des lecteurs de guides, et sur la page de la
+formation suivie, nulle part ailleurs. Une liste vide n'affiche rien.
 
-Pour en ajouter un :
+Un message se recopie mot pour mot : on peut le couper (la formule de
+politesse, par exemple), jamais le reformuler.
 
 ```json
 [
   {
     "texte": "…",
-    "auteur": "Un géologue d'exploration",
-    "role": "Côte d'Ivoire · Formation ISATIS NEO",
-    "initiales": "GE"
+    "formation": "isatis-neo",
+    "pays": "Côte d'Ivoire",
+    "codePays": "CI",
+    "profil": "Géologue d'exploration",
+    "date": "2026-12-31",
+    "source": "whatsapp"
   }
 ]
 ```
 
-> **Règle de confidentialité CSA :** ne jamais publier le nom complet d'un
-> apprenant sans son accord écrit. Mentionnez la fonction et le pays. Les
-> clients institutionnels peuvent être nommés, avec accord écrit également.
+- `formation` : l'identifiant de la formation, comme dans `content/formations/` ;
+- `pays`, `codePays` et `profil` sont facultatifs : sans eux, le site écrit
+  « Un apprenant » ;
+- `date` : le jour où CSA a reçu ou transmis le message ;
+- `source` : `e-mail`, `whatsapp`, `formulaire` ou `message` (canal inconnu).
+
+> **Règle de confidentialité CSA :** jamais le nom d'un apprenant, ni ses
+> initiales, son e-mail ou son numéro. Le dépôt est public : tout autre champ
+> fait échouer la construction du site. Qui a écrit quel message : dans le
+> dossier interne `Strategie_Marketing/Temoignages_Formations.md`.
 
 ---
 

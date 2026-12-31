@@ -82,7 +82,7 @@ l'une manque.
 | Une référence sans accord écrit reste anonyme | `src/pages/institutionnelles.mjs` | `tests/contenu.test.mjs` |
 | Le nombre de formations est recompté | `src/build.mjs` → `controles` | `tests/contenu.test.mjs` |
 | Un logiciel propriétaire déclare l'absence de licence | contenu | `tests/contenu.test.mjs` |
-| Aucun témoignage fabriqué | `content/temoignages.json` vide | `tests/contenu.test.mjs` |
+| Aucun témoignage fabriqué, aucun nom d'apprenant | `src/lib/content.mjs` refuse tout champ de personne | `tests/contenu.test.mjs` |
 | Une date de session passée ne s'affiche plus | `src/components/blocs.mjs` → `sessionAVenir` | `assets/js/csa.js` la retire aussi dans le navigateur |
 | Chaque formation a une famille et une image à elle | `content/parcours.json` | `tests/parcours.test.mjs` |
 
