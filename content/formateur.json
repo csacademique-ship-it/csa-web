@@ -1,25 +1,256 @@
 {
-  "nom": "Ing. NGUEYAP AMBANI Augustin Serge",
-  "titre": "Géostatisticien · Directeur Général de CSA",
-  "formation": "Ingénieur de Conception, EGEM — Université de Ngaoundéré · spécialité Géostatistique appliquée à l'Industrie Minière · Master Recherche QHSE",
-  "these": "Thèse soutenue en juillet 2025 : « Modélisation géostatistique des éléments traces métalliques : impact des distributions non gaussiennes et optimisation par algorithmes évolutionnaires »",
-  "experience": "Géostatisticien chez Optimum Mining · cartographie énergétique nationale · Institut National de la Statistique",
-  "logiciels": [
-    "Leapfrog Geo",
-    "Datamine Studio",
-    "Isatis Neo",
-    "QGIS",
-    "ArcGIS",
-    "Oasis Montaj",
-    "Python",
-    "R",
-    "SQL",
-    "MATLAB",
-    "VBA",
-    "Power BI"
+  "_lisezMoi": [
+    "Un bloc par formateur, dans l'ordre d'affichage : profil complet sur formateurs.html,",
+    "carte courte sur l'accueil et sur la page A propos.",
+    "LE DEPOT EST PUBLIC : ni telephone, ni e-mail personnel, ni date de naissance ici.",
+    "photo : chemin sous public/images/, sans extension, avec sa petite version -carte.webp.",
+    "famille : couleur du profil, voir content/parcours.json.",
+    "parcours : du plus recent au plus ancien ; facultatif si « domaines » est rempli.",
+    "domaines : ce que la personne sait faire, avec une icone de src/components/icones.mjs ; facultatif.",
+    "travaux, cle « genre » : livre, recherche ou conference. « guide » est facultatif.",
+    "enseigne : identifiants de content/formations/ ; guide : identifiant de content/guides.json."
   ],
-  "certifications": [
-    "Certificat de modélisation géologique Leapfrog (SEEQUENT)",
-    "Attestation Géomatique GPS et Traitement (SMEG Academy)"
+  "formateurs": [
+    {
+      "id": "ngueyap-ambani",
+      "nom": "Ing. NGUEYAP AMBANI Augustin Serge",
+      "titre": "Géostatisticien, Directeur Général de CSA",
+      "photo": "brand/formateur",
+      "famille": "model",
+      "resume": "Ingénieur de conception en génie géologique minier et titulaire d'un Master recherche. Enseigne la géostatistique, la modélisation et l'estimation des ressources, la cartographie et l'analyse de données.",
+      "presentation": [
+        "De la base de sondages au rapport d'estimation : Augustin Serge NGUEYAP AMBANI enseigne toute la chaîne qui mène d'une donnée de terrain à une ressource chiffrée.",
+        "Contrôle des données, modèle géologique, variographie, krigeage, validation, rapport : chaque étape est expliquée avant d'être montrée à l'écran, sur un projet suivi du début à la fin.",
+        "À côté des formations, l'activité de conseil porte sur le traitement de données géochimiques, l'appui à l'estimation des ressources et la relecture de mémoires, pour des bureaux d'études, des compagnies et des étudiants."
+      ],
+      "parcours": [
+        {
+          "quand": "Depuis 2024",
+          "quoi": "Consulting Sciences Academy, Yaoundé",
+          "detail": "Direction de CSA, conception et animation des formations, missions de conseil technique, conférences scientifiques."
+        },
+        {
+          "quand": "2024 – 2025",
+          "quoi": "Master recherche en sciences de l'ingénieur : QHSE mines, pétrole et gaz",
+          "detail": "EGEM, Université de Ngaoundéré. Mention Bien, mémoire noté A+."
+        },
+        {
+          "quand": "2023",
+          "quoi": "Optimum Mining, Yaoundé",
+          "detail": "Stage de fin d'études d'ingénieur sur un projet d'exploration aurifère : maille d'échantillonnage, modèles 3D sous Leapfrog et Datamine, variographie, krigeage et simulations sous Isatis.neo, jusqu'au rapport d'estimation."
+        },
+        {
+          "quand": "2023",
+          "quoi": "KAMER Engineering Solutions",
+          "detail": "Cartographie énergétique nationale : supervision des équipes de collecte, contrôle des données, intégration sous QGIS."
+        },
+        {
+          "quand": "2021",
+          "quoi": "Institut National de la Statistique",
+          "detail": "Cartographie dynamique de la population : collecte GPS sur le terrain et intégration dans les bases SIG."
+        },
+        {
+          "quand": "2018 – 2023",
+          "quoi": "Diplôme d'ingénieur de conception en génie géologique minier",
+          "detail": "EGEM, Université de Ngaoundéré. Spécialité géostatistique applicable à l'industrie minière."
+        }
+      ],
+      "travaux": [
+        {
+          "genre": "livre",
+          "titre": "Exercices corrigés de géostatistique minière",
+          "texte": "38 exercices résolus pas à pas, de l'échantillonnage à la simulation conditionnelle. Livre de 342 pages en version papier."
+        },
+        {
+          "genre": "recherche",
+          "titre": "Modélisation géostatistique des éléments traces métalliques : impact des distributions non gaussiennes et optimisation par algorithmes évolutionnaires",
+          "texte": "Mémoire de Master recherche, noté A+, soutenu en juillet 2025."
+        },
+        {
+          "genre": "recherche",
+          "titre": "Optimisation de la maille d'échantillonnage d'un projet aurifère de l'Est du Cameroun",
+          "texte": "Mémoire d'ingénieur, 2023. Quatre mailles comparées sur 549 échantillons de sol et 11 éléments, avec krigeage disjonctif, simulations et apprentissage automatique."
+        },
+        {
+          "genre": "livre",
+          "titre": "Guide pratique Datamine",
+          "texte": "112 pages : de la base de sondages à la classification des ressources, pas à pas.",
+          "guide": "datamine"
+        },
+        {
+          "genre": "livre",
+          "titre": "Guide pratique Leapfrog Geo et Edge",
+          "texte": "112 pages : de la base de sondages au rapport de ressources classé.",
+          "guide": "leapfrog"
+        },
+        {
+          "genre": "conference",
+          "titre": "Optimisation de l'échantillonnage et de l'analyse minérale",
+          "texte": "Conférence donnée sur invitation, septembre 2024."
+        }
+      ],
+      "certificats": [
+        "**Leapfrog** : cinq certificats de formation délivrés par Seequent, l'éditeur du logiciel, dont la modélisation géologique et la modélisation numérique (2023 et 2024)",
+        "**Gestion de projet** : MINRESI et Industrial Consulting, octobre 2024",
+        "**Géomatique et GPS** : SMEG Academy, septembre 2020"
+      ],
+      "logiciels": [
+        "Leapfrog Geo",
+        "Isatis.neo",
+        "Datamine Studio",
+        "Oasis Montaj",
+        "QGIS",
+        "ArcGIS",
+        "Google Earth Engine",
+        "Python",
+        "R",
+        "SQL",
+        "MATLAB",
+        "VBA",
+        "Power BI"
+      ],
+      "enseigne": [
+        "isatis-neo",
+        "datamine-rm",
+        "leapfrog-geo",
+        "leapfrog-geo-edge",
+        "geostatistique-r-python",
+        "rockworks",
+        "qgis-pro",
+        "cartographie-predictive",
+        "geostatistique-ia-hydrogeologie"
+      ]
+    },
+    {
+      "id": "bekono-mvindi",
+      "nom": "Ing. BEKONO MVINDI Ronald Wilfried",
+      "titre": "Ingénieur géologue des mines, formateur en géophysique",
+      "photo": "brand/formateur-bekono",
+      "famille": "explo",
+      "resume": "Ingénieur de conception en génie géologique et minier, titulaire d'un Master recherche consacré à la prospection aéromagnétique. Enseigne l'aéromagnétisme sous Oasis Montaj, de la grille brute au modèle géologique.",
+      "presentation": [
+        "Lire le sous-sol sur un levé magnétique, puis aller le vérifier sur l'affleurement : c'est le sujet de recherche de Ronald Wilfried BEKONO MVINDI, et celui de la formation donnée à CSA.",
+        "La formation suit un seul levé, de la grille brute au modèle géologique. Elle insiste sur les endroits où l'on fabrique des structures imaginaires : réduction à basse latitude, choix du niveau de séparation, lecture des solutions d'Euler.",
+        "Le terrain fait partie du parcours : cartographie, échantillonnage, implantation de layons pour la géophysique au sol, suivi de puits et de tranchées."
+      ],
+      "parcours": [
+        {
+          "quand": "Depuis 2026",
+          "quoi": "Consulting Sciences Academy, Yaoundé",
+          "detail": "Formation « Aéromagnétisme sous Oasis Montaj », guide pratique du logiciel, et conférence « Lire une carte aéromagnétique sans se tromper » en novembre 2026."
+        },
+        {
+          "quand": "2025",
+          "quoi": "Master recherche en géosciences et environnement, option géologie minière",
+          "detail": "Université d'Ebolowa. Mémoire de géophysique préparé avec l'IRGM, l'Institut de Recherches Géologiques et Minières."
+        },
+        {
+          "quand": "2024",
+          "quoi": "Missions de prospection au Cameroun",
+          "detail": "Prospection géologique, implantation de layons pour une campagne de géophysique au sol, supervision du fonçage de puits et de tranchées."
+        },
+        {
+          "quand": "2023",
+          "quoi": "IRGM, Yaoundé",
+          "detail": "Stage de recherche, de juillet à octobre : contrôle d'une base géochimique, statistiques et cartes de prédiction des anomalies de lithium."
+        },
+        {
+          "quand": "2023",
+          "quoi": "Diplôme d'ingénieur de conception en génie géologique et minier",
+          "detail": "EGEM, Université de Ngaoundéré. Spécialité géostatistique minière."
+        }
+      ],
+      "travaux": [
+        {
+          "genre": "recherche",
+          "titre": "Prospection aéromagnétique des formations ferrifères du Sud-Ouest d'Ebolowa : implications structurales et métallogéniques",
+          "texte": "Mémoire de Master recherche, 2025. Le levé national des années 1970 est retraité : linéaments, profondeur des sources, modélisation d'une anomalie, puis contrôle sur les affleurements."
+        },
+        {
+          "genre": "recherche",
+          "titre": "Recherche de pegmatites à lithium, césium et tantale dans le Nord-Cameroun",
+          "texte": "Mémoire d'ingénieur, 2023. Géochimie de 118 échantillons de roche, analyse en composantes principales, cokrigeage et forêt aléatoire comparés."
+        },
+        {
+          "genre": "livre",
+          "titre": "Guide pratique Oasis Montaj",
+          "texte": "119 pages, 13 modules et 85 captures annotées : de la grille brute aux cibles de prospection.",
+          "guide": "oasis-montaj"
+        },
+        {
+          "genre": "conference",
+          "titre": "Lire une carte aéromagnétique sans se tromper",
+          "texte": "Conférence en ligne de CSA, novembre 2026."
+        }
+      ],
+      "certificats": [],
+      "logiciels": [
+        "Oasis Montaj",
+        "Potent",
+        "GM-SYS",
+        "ArcGIS",
+        "QGIS",
+        "Global Mapper",
+        "Surfer",
+        "Strater",
+        "Isatis.neo",
+        "Surpac",
+        "Whittle",
+        "MineSched",
+        "Python",
+        "R",
+        "MATLAB"
+      ],
+      "enseigne": [
+        "aeromagnetisme-oasis-montaj"
+      ]
+    },
+    {
+      "id": "che-daniel-meughe",
+      "nom": "Ing. Che Daniel Meughe",
+      "titre": "Ingénieur des mines, formateur en intelligence artificielle, données et automatisation",
+      "photo": "brand/formateur-meughe",
+      "famille": "data",
+      "resume": "Ingénieur des mines spécialisé en géostatistique. Enseigne Maptek Vulcan, l'intelligence artificielle générative, l'analyse de données sous Power BI et l'automatisation des tâches.",
+      "presentation": [
+        "Ingénieur des mines spécialisé en géostatistique, Che Daniel Meughe travaille là où la mine rencontre le numérique : évaluer une ressource, programmer un calcul, automatiser une tâche.",
+        "À CSA, il enseigne notamment Maptek Vulcan : la modélisation géologique, l'estimation des ressources et la conception de la mine, dans un seul logiciel.",
+        "Il forme aussi les professionnels à l'intelligence artificielle générative, à l'analyse de données sous Microsoft Power BI et à l'automatisation des tâches, avec peu ou pas de code.",
+        "Ses séances reposent sur des démonstrations, des exercices à faire soi-même et des cas tirés du travail réel."
+      ],
+      "domaines": [
+        {
+          "icone": "terrain",
+          "titre": "Ressources minérales et géostatistique",
+          "texte": "Évaluation d'un gisement, modélisation géostatistique, estimation et classification des ressources, applications du génie minier."
+        },
+        {
+          "icone": "ecran",
+          "titre": "Données et programmation",
+          "texte": "Analyse géospatiale, apprentissage automatique, tableaux de bord sous Microsoft Power BI : des chiffres qui servent à décider."
+        },
+        {
+          "icone": "innovation",
+          "titre": "Intelligence artificielle générative",
+          "texte": "L'IA dans le travail de tous les jours : écrire une bonne consigne, dialoguer avec l'outil, vérifier ce qu'il répond."
+        },
+        {
+          "icone": "horloge",
+          "titre": "Automatisation des tâches",
+          "texte": "Repérer ce qui se répète dans une entreprise, puis l'automatiser avec des outils qui demandent peu ou pas de code."
+        }
+      ],
+      "travaux": [],
+      "certificats": [],
+      "logiciels": [
+        "Maptek Vulcan",
+        "Microsoft Power BI",
+        "Assistants d'IA générative",
+        "Outils no-code et low-code"
+      ],
+      "enseigne": [
+        "maptek-vulcan"
+      ]
+    }
   ]
 }
