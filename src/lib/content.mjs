@@ -230,6 +230,51 @@ function validerGuides(donnees) {
   }
 }
 
+/**
+ * Un temoignage d'apprenant suit la regle des avis de guide : jamais de nom,
+ * le depot est public. Le pays en tient lieu ; tant qu'il n'est pas connu,
+ * le site ecrit « Un apprenant ».
+ */
+const CHAMPS_TEMOIGNAGE = new Set([
+  'texte', 'formation', 'pays', 'codePays', 'profil', 'date', 'source',
+]);
+const SOURCES_TEMOIGNAGE = new Set(['e-mail', 'whatsapp', 'formulaire', 'message']);
+
+function preparerTemoignages(liste, formations) {
+  const erreurs = [];
+  const prets = liste.map((t, i) => {
+    const ref = `temoignage ${i + 1}`;
+    const f = formations.find((x) => x.id === t.formation);
+    for (const cle of Object.keys(t)) {
+      if (!CHAMPS_TEMOIGNAGE.has(cle)) {
+        erreurs.push(`${ref} : champ « ${cle} » interdit — formation, pays et profil seulement`);
+      }
+    }
+    if (!t.texte) erreurs.push(`${ref} : « texte » manquant`);
+    if (!f) erreurs.push(`${ref} : formation inconnue « ${t.formation} »`);
+    if (Boolean(t.pays) !== /^[A-Z]{2}$/.test(t.codePays || '')) {
+      erreurs.push(`${ref} : « pays » va avec « codePays », sur deux lettres (CM, GN…)`);
+    }
+    if (!dateLongue(t.date || '')) erreurs.push(`${ref} : « date » invalide (AAAA-MM-JJ)`);
+    if (!SOURCES_TEMOIGNAGE.has(t.source)) {
+      erreurs.push(`${ref} : « source » attendue parmi ${[...SOURCES_TEMOIGNAGE].join(', ')}`);
+    }
+    return {
+      ...t,
+      auteur: t.pays || 'Un apprenant',
+      role: [t.profil, `Formation ${f?.nomCourt}`].filter(Boolean).join(' · '),
+      initiales: t.codePays || '',
+    };
+  });
+
+  if (erreurs.length) {
+    throw new Error(
+      `content/temoignages.json :\n${erreurs.map((e) => `    - ${e}`).join('\n')}`,
+    );
+  }
+  return prets;
+}
+
 /** « Guide Datamine » ou « Guides Datamine et Leapfrog ». */
 function libelleGuides(ids, guides) {
   const noms = ids.map((id) => guides.find((g) => g.id === id).court);
@@ -247,7 +292,6 @@ function libelleGuides(ids, guides) {
 export function chargerContenu() {
   const site = lireJson('site.json');
   const references = lireJson('references.json');
-  const temoignages = lireJson('temoignages.json');
   const { formateurs } = lireJson('formateur.json');
   const galerie = lireJsonFacultatif('galerie.json', { photos: [] });
 
@@ -279,6 +323,8 @@ export function chargerContenu() {
     if (vus.has(f.id)) throw new Error(`Identifiant en double : « ${f.id} »`);
     vus.add(f.id);
   }
+
+  const temoignages = preparerTemoignages(lireJson('temoignages.json'), formations);
 
   for (const g of guides) {
     if (g.formation && !vus.has(g.formation)) {
