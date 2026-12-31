@@ -115,7 +115,7 @@ Une première session s'est tenue en septembre 2026 avec deux professionnels tch
 
 ### Un formateur géostatisticien
 
-Ing. NGUEYAP AMBANI Augustin Serge, diplômé de l'EGEM en géostatistique appliquée, thèse soutenue en 2025 sur la modélisation géostatistique des éléments traces métalliques et l'impact des distributions non gaussiennes.
+Ing. NGUEYAP AMBANI Augustin Serge, diplômé de l'EGEM en géostatistique appliquée. Son mémoire de Master recherche, soutenu en 2025 et noté A+, porte sur la modélisation géostatistique des éléments traces métalliques et l'impact des distributions non gaussiennes. [Lire son profil](../formateurs.html#ngueyap-ambani)
 
 ## Différenciateurs
 

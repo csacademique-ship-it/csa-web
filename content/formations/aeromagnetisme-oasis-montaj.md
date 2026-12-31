@@ -100,6 +100,10 @@ Le levé d'école est simulé : la position et la profondeur de chaque source ma
 
 Réduction à basse latitude, choix du niveau de séparation, lecture critique des solutions d'Euler : ce sont les endroits où l'on fabrique des structures imaginaires. Ils sont traités comme tels.
 
+### Votre formateur
+
+Ing. BEKONO MVINDI Ronald Wilfried, ingénieur géologue des mines diplômé de l'EGEM. Son mémoire de Master recherche porte sur la prospection aéromagnétique des formations ferrifères du Sud-Ouest d'Ebolowa. [Lire son profil](../formateurs.html#bekono-mvindi)
+
 ## Différenciateurs
 
 - **Vérité connue** — vous savez si votre interprétation est juste

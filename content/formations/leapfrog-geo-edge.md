@@ -128,7 +128,7 @@ KELORO a été construit par CSA. Vous comparez votre résultat à une référen
 
 ### Un géostatisticien pour formateur
 
-Ing. NGUEYAP AMBANI Augustin Serge, diplômé EGEM, spécialité géostatistique appliquée à l'industrie minière. Il est titulaire de cinq certificats de formation délivrés par Seequent, l'éditeur de Leapfrog.
+Ing. NGUEYAP AMBANI Augustin Serge, diplômé EGEM, spécialité géostatistique appliquée à l'industrie minière. Il est titulaire de cinq certificats de formation délivrés par Seequent, l'éditeur de Leapfrog. [Lire son profil](../formateurs.html#ngueyap-ambani)
 
 ### Une vidéo par étape, et quelqu'un pour vous répondre
 
