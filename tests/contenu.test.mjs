@@ -9,12 +9,17 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 
 import { chargerContenu } from '../src/lib/content.mjs';
+import { PUBLIC } from '../src/lib/chemins.mjs';
 import { prixAffiche } from '../src/lib/format.mjs';
 
 const contenu = chargerContenu();
-const { site, formations, references, temoignages, guides, avisGuides } = contenu;
+const {
+  site, formations, references, temoignages, guides, avisGuides, formateurs,
+} = contenu;
 
 test('le contenu se charge et contient des formations', () => {
   assert.ok(formations.length >= 1);
@@ -115,6 +120,53 @@ test('les formules Classique / Premium sont coherentes', () => {
 test('le numero WhatsApp et l e-mail sont renseignes', () => {
   assert.match(site.whatsapp, /^\d{8,15}$/);
   assert.match(site.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/);
+});
+
+/* ════════════════════════════════════════════════ formateurs ══ */
+
+test('chaque formateur a un profil complet et son portrait en deux tailles', () => {
+  assert.ok(formateurs.length >= 1);
+  const ids = formateurs.map((p) => p.id);
+  assert.equal(new Set(ids).size, ids.length, 'deux formateurs ont le meme identifiant');
+  for (const p of formateurs) {
+    assert.match(p.id, /^[a-z]+(-[a-z]+)*$/, `identifiant mal forme : ${p.id}`);
+    assert.ok(p.nom && p.titre && p.resume, `${p.id} : nom, titre ou resume manquant`);
+    assert.ok(p.presentation.length >= 2, `${p.id} : presentation trop courte`);
+    assert.ok(p.parcours?.length >= 3 || p.domaines?.length >= 3,
+              `${p.id} : il faut un parcours ou des domaines, trois lignes au moins`);
+    for (const fin of ['', '-carte']) {
+      assert.ok(existsSync(join(PUBLIC, 'images', `${p.photo}${fin}.webp`)),
+                `${p.id} : portrait absent, public/images/${p.photo}${fin}.webp`);
+    }
+  }
+});
+
+test('chaque parcours va du plus recent au plus ancien, selon la date de debut', () => {
+  for (const p of formateurs) {
+    const debuts = (p.parcours ?? []).map((e) => Number(e.quand.match(/\d{4}/)[0]));
+    assert.deepEqual(debuts, [...debuts].sort((a, b) => b - a), `${p.id} : ${debuts}`);
+  }
+});
+
+test('REGLE METIER : aucune coordonnee personnelle dans un profil', () => {
+  // le depot est public : les seuls contacts du site sont ceux de CSA
+  const texte = JSON.stringify(formateurs);
+  assert.doesNotMatch(texte, /@/, 'une adresse e-mail dans content/formateur.json');
+  assert.doesNotMatch(texte, /(?:\d[ .-]?){8,}/, 'un numero dans content/formateur.json');
+  assert.doesNotMatch(texte, /\bnée? le\b|matricule/i, 'un renseignement d\'etat civil');
+});
+
+test('une fiche qui nomme un formateur renvoie a son profil', () => {
+  for (const f of formations) {
+    for (const p of formateurs) {
+      const preuve = f.preuves.find((x) => x.corps.includes(p.nom));
+      if (!preuve) continue;
+      assert.ok(preuve.corps.includes(`formateurs.html#${p.id}`),
+                `${f.id} : ajouter le lien [Lire son profil](../formateurs.html#${p.id})`);
+      assert.ok(p.enseigne.includes(f.id),
+                `${p.id} : ajouter « ${f.id} » a la cle « enseigne »`);
+    }
+  }
 });
 
 /* ══════════════════════════════════════════ guides pratiques ══ */
