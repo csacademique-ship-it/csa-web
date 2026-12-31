@@ -96,7 +96,7 @@ Chaque participant mène une **étude de ressources complète** sur un gisement 
 
 ### Formation animée par un géostatisticien praticien
 
-Ing. NGUEYAP AMBANI Augustin Serge, diplômé EGEM, spécialité géostatistique appliquée à l'industrie minière, thèse soutenue en 2025 sur la modélisation des éléments traces métalliques.
+Ing. NGUEYAP AMBANI Augustin Serge, diplômé EGEM, spécialité géostatistique appliquée à l'industrie minière. Son mémoire de Master recherche, soutenu en 2025 et noté A+, porte sur la modélisation géostatistique des éléments traces métalliques. [Lire son profil](../formateurs.html#ngueyap-ambani)
 
 ### Une compétence rare et directement monnayable
 

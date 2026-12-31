@@ -142,6 +142,10 @@ Vulcan est particulièrement implanté en Afrique australe et dans les grands gr
 
 Peu de formations couvrent les deux versants ; c'est pourtant leur articulation qui est déterminante.
 
+### Un ingénieur des mines pour formateur
+
+Ing. Che Daniel Meughe, ingénieur des mines spécialisé en géostatistique, relie dans le même cours l'évaluation du gisement et la conception de la mine. [Lire son profil](../formateurs.html#che-daniel-meughe)
+
 ### Accès à vie
 
 Vidéos et fichiers restent disponibles, mises à jour comprises.

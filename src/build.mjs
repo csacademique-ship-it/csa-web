@@ -24,6 +24,7 @@ import { pageInscription } from './pages/inscription.mjs';
 import { pageGuides } from './pages/guides.mjs';
 import { pageAccueil } from './pages/accueil.mjs';
 import { pageCatalogue } from './pages/catalogue.mjs';
+import { pageFormateurs } from './pages/formateurs.mjs';
 import {
   pageServices, pageAPropos, pageMentions, pageMerci, pageIntrouvable,
 } from './pages/institutionnelles.mjs';
@@ -68,6 +69,7 @@ function sitemap(contenu) {
     ['guides.html', '0.8'],
     ['services.html', '0.7'],
     ['a-propos.html', '0.6'],
+    ['formateurs.html', '0.7'],
     ['inscription.html', '0.8'],
     ['mentions.html', '0.2'],
     ...formations.map((f) => [`formations/${f.id}.html`, '0.8']),
@@ -122,6 +124,7 @@ export function construire() {
   page('guides.html', pageGuides(contenu));
   page('services.html', pageServices(contenu));
   page('a-propos.html', pageAPropos(contenu));
+  page('formateurs.html', pageFormateurs(contenu));
   page('inscription.html', pageInscription(contenu));
   page('merci.html', pageMerci(contenu));
   page('mentions.html', pageMentions(contenu));

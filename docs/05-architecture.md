@@ -29,7 +29,7 @@ content/*.md + content/*.json
 
 ## Pourquoi zéro dépendance
 
-Un site de 30 pages qui change quelques fois par an n'a pas besoin d'un
+Un site de 31 pages qui change quelques fois par an n'a pas besoin d'un
 écosystème de 300 paquets. Les conséquences concrètes :
 
 - **`git clone` puis `npm run build` fonctionne**, sans `npm install`

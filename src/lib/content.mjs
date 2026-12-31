@@ -241,14 +241,14 @@ function libelleGuides(ids, guides) {
 
 /**
  * Charge tout le contenu du site.
- * @returns {{site, formations, categories, references, temoignages, formateur,
+ * @returns {{site, formations, categories, references, temoignages, formateurs,
  *            galerie, guides, avisGuides}}
  */
 export function chargerContenu() {
   const site = lireJson('site.json');
   const references = lireJson('references.json');
   const temoignages = lireJson('temoignages.json');
-  const formateur = lireJson('formateur.json');
+  const { formateurs } = lireJson('formateur.json');
   const galerie = lireJsonFacultatif('galerie.json', { photos: [] });
 
   const donneesGuides = lireJsonFacultatif('guides.json', { guides: [], avis: [] });
@@ -289,6 +289,17 @@ export function chargerContenu() {
     }
   }
 
+  for (const p of formateurs) {
+    const perdue = p.enseigne.find((id) => !vus.has(id));
+    const guide = (p.travaux ?? []).find((t) => t.guide && !guides.some((g) => g.id === t.guide));
+    if (perdue || guide) {
+      throw new Error(
+        `content/formateur.json : le profil « ${p.id} » renvoie a `
+        + `« ${perdue || guide.guide} », qui n'existe pas.`,
+      );
+    }
+  }
+
   // Ordre d'affichage : les formations phares d'abord, puis les nouveautes,
   // puis l'ordre alphabetique du nom court. Deterministe, donc un build
   // rejoue produit exactement le meme HTML.
@@ -314,7 +325,7 @@ export function chargerContenu() {
   }
 
   return {
-    site, formations, categories, references, temoignages, formateur, galerie,
+    site, formations, categories, references, temoignages, formateurs, galerie,
     guides, avisGuides,
   };
 }

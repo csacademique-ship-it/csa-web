@@ -103,7 +103,7 @@ Une première session s'est tenue en septembre 2026 avec deux professionnels tch
 
 ### Un formateur qui modélise
 
-Ing. NGUEYAP AMBANI Augustin Serge, géostatisticien diplômé de l'EGEM, pratique la modélisation 3D de gisements et l'analyse de données de forage.
+Ing. NGUEYAP AMBANI Augustin Serge, géostatisticien diplômé de l'EGEM, pratique la modélisation 3D de gisements et l'analyse de données de forage. [Lire son profil](../formateurs.html#ngueyap-ambani)
 
 ## Différenciateurs
 
