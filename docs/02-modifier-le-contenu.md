@@ -224,6 +224,35 @@ profils du formulaire.
 
 ---
 
+## Modifier ou ajouter un formateur
+
+Les profils sont dans `content/formateur.json`, un bloc par personne. Chacun
+s'affiche deux fois : en entier sur la page `formateurs.html`, et en carte
+courte sur l'accueil et la page À propos.
+
+| Clé | Ce qu'on y met |
+|---|---|
+| `id` | l'adresse du profil : `ngueyap-ambani` donne `formateurs.html#ngueyap-ambani` |
+| `photo` | le portrait, sans extension : `brand/formateur` |
+| `famille` | la couleur du profil, parmi celles de `parcours.json` |
+| `resume` | la phrase de la carte courte |
+| `presentation` | les paragraphes du profil ; le premier s'affiche en grand |
+| `parcours` | postes et diplômes, **du plus récent au plus ancien** ; facultatif si `domaines` est rempli |
+| `domaines` | ce que la personne sait faire, avec une icône de `src/components/icones.mjs` ; facultatif |
+| `travaux` | livres, mémoires, guides et conférences (`genre` : `livre`, `recherche` ou `conference`) |
+| `certificats`, `logiciels` | des listes simples ; une liste vide masque les certificats |
+| `enseigne` | les identifiants des formations données |
+
+**Un nouveau portrait** : deux fichiers dans `public/images/brand/`,
+`nom.webp` (640 × 800 px) et `nom-carte.webp` (400 × 500 px).
+
+> **Le dépôt est public.** Ni téléphone, ni e-mail personnel, ni date de
+> naissance dans ce fichier : un test le vérifie. Les diplômes et les certificats
+> se recopient du CV, sans les embellir : un mémoire de Master n'est pas une
+> thèse, un stage n'est pas un poste.
+
+---
+
 ## Ajouter un témoignage
 
 `content/temoignages.json` est **vide à dessein** : aucun témoignage n'a

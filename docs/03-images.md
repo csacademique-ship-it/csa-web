@@ -92,7 +92,7 @@ normal, il se met à jour tout seul.
 | `public/images/decor/` | les illustrations des pages : maquette d'accueil, services, courbes de niveau, coupe du pied de page |
 | `public/images/galerie/` | les photos de terrain, avec leurs légendes dans `content/galerie.json` |
 | `public/images/guides/` | les couvertures des guides pratiques |
-| `public/images/brand/` | le logo, l'icône d'onglet, le portrait du formateur |
+| `public/images/brand/` | le logo, l'icône d'onglet, les portraits des formateurs en deux tailles |
 
 Pour les photos, deux règles qui ne changent pas :
 
