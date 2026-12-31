@@ -16,6 +16,7 @@ import {
   carteFormation, carteGuide, temoignages, strates, appelFinal,
 } from '../components/blocs.mjs';
 import { mosaique, photoMarque } from '../components/galerie.mjs';
+import { cartesFormateurs } from '../components/formateurs.mjs';
 import { imageDouble, visuel } from '../components/image.mjs';
 import { icone } from '../components/icones.mjs';
 import { cadreDemo } from '../components/demo.mjs';
@@ -189,7 +190,7 @@ const ICONES_PILIERS = ['formation', 'conseil', 'recherche', 'innovation'];
 
 export function pageAccueil(contenu) {
   const {
-    site, formations, temoignages: avis, guides, avisGuides, galerie, formateur,
+    site, formations, temoignages: avis, guides, avisGuides, galerie, formateurs,
   } = contenu;
   const n = formations.length;
 
@@ -226,8 +227,6 @@ export function pageAccueil(contenu) {
         + 'jamais le nom de nos lecteurs, seulement leur pays et leur profil.',
     })
     : temoignages(avis, "Ils l'ont suivie", { classe: 'section' });
-
-  const portrait = photoMarque('formateur.webp');
 
   const corps = `${ouverture(contenu)}
 ${tableauLogiciels()}
@@ -286,17 +285,12 @@ ${sectionGuides}
 ${sectionAvis}
 
   <section class="section section-pale">
-    <div class="conteneur formateur">
-      ${portrait ? `<img class="formateur-portrait rev" src="${portrait}" width="640" height="800" loading="lazy" decoding="async"
-           alt="${esc(formateur.nom)}, ${esc(formateur.titre)}">` : ''}
-      <div class="rev">
-        <h2 class="section-titre">Celui qui vous forme</h2>
-        <p class="formateur-nom">${esc(formateur.nom)}</p>
-        <p class="formateur-titre">${esc(formateur.titre)}</p>
-        <p>${esc(formateur.formation)}.</p>
-        <p>${esc(formateur.these)}.</p>
-        <p><a href="a-propos.html" class="lien-fort">Qui sommes-nous ${icone('fleche')}</a></p>
+    <div class="conteneur">
+      <div class="tete-duo">
+        <h2 class="section-titre">Ceux qui vous forment</h2>
+        <p class="section-suite"><a href="a-propos.html" class="lien-fort">Qui sommes-nous ${icone('fleche')}</a></p>
       </div>
+      ${cartesFormateurs(formateurs)}
     </div>
   </section>
 

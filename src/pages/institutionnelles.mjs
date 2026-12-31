@@ -5,7 +5,8 @@ import { lienWhatsApp } from '../lib/format.mjs';
 import { parcours } from '../lib/parcours.mjs';
 import { page } from '../components/layout.mjs';
 import { filAriane, strates, appelFinal, listeCoches } from '../components/blocs.mjs';
-import { sectionGalerie, photoMarque } from '../components/galerie.mjs';
+import { sectionGalerie } from '../components/galerie.mjs';
+import { cartesFormateurs } from '../components/formateurs.mjs';
 import { imageDouble } from '../components/image.mjs';
 import { icone } from '../components/icones.mjs';
 
@@ -147,8 +148,7 @@ ${ouverture({
    ══════════════════════════════════════════════════════════════════ */
 
 export function pageAPropos(contenu) {
-  const { site, formateur, references, galerie } = contenu;
-  const portrait = photoMarque('formateur.webp');
+  const { site, formateurs, references, galerie } = contenu;
 
   const clients = chaque(references, (r) => {
     const nom = r.accord ? r.nom : 'Groupe scolaire (nom communiqué sur accord)';
@@ -199,20 +199,11 @@ ${ouverture({
     </div>
   </section>
 
-  <section class="section" id="formateur">
-    <div class="conteneur formateur">
-      ${portrait ? `<img class="formateur-portrait rev" src="${portrait}" width="640" height="800"
-           alt="${esc(formateur.nom)}, ${esc(formateur.titre)}" loading="lazy" decoding="async">` : ''}
-      <div class="rev">
-        <h2 class="section-titre">Le formateur</h2>
-        <p class="formateur-nom">${esc(formateur.nom)}</p>
-        <p class="formateur-titre">${esc(formateur.titre)}</p>
-        <p>${esc(formateur.formation)}.</p>
-        ${formateur.these ? `<p>${esc(formateur.these)}.</p>` : ''}
-        <p>${esc(formateur.experience)}.</p>
-        <ul class="puces-logiciels" aria-label="Logiciels maîtrisés">${chaque(formateur.logiciels || [], (l) => `<li>${esc(l)}</li>`)}</ul>
-        ${formateur.certifications?.length ? listeCoches(formateur.certifications) : ''}
-      </div>
+  <section class="section" id="formateurs">
+    <div class="conteneur">
+      <h2 class="section-titre">Les formateurs</h2>
+      <p class="section-intro">Des ingénieurs en géologie et en mines, qui enseignent ce qu'ils pratiquent.</p>
+      ${cartesFormateurs(formateurs)}
     </div>
   </section>
 
@@ -239,7 +230,7 @@ ${appelFinal({
   return page({
     titre: `À propos — ${site.nomComplet}`,
     description: 'CSA forme les professionnels des géosciences d\'Afrique '
-      + 'francophone. Notre raison d\'être, notre formateur, nos références.',
+      + 'francophone. Notre raison d\'être, nos formateurs, nos références.',
     corps,
     actif: 'a-propos',
     chemin: 'a-propos.html',
