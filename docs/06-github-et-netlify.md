@@ -183,7 +183,7 @@ Le site fonctionne, mais il n'est pas encore complet. Par ordre d'importance :
 |---|---|---|
 | **Brancher le formulaire** | Sans lui, les inscriptions basculent sur WhatsApp uniquement | [04-deploiement.md](04-deploiement.md), partie A |
 | **Arbitrer les 3 tarifs** | Un prospect qui compare deux pages verra l'incohérence | Grille tarifaire du catalogue |
-| **Collecter des témoignages** | Le levier de conversion le plus fort, aujourd'hui absent | `content/temoignages.json` |
+| **Collecter d'autres témoignages** | Le levier de conversion le plus fort ; un seul au 31 décembre 2026 | `content/temoignages.json` |
 | **Accord écrit de Bafoussam** | Nécessaire pour nommer les 4 établissements | — |
 
 ---

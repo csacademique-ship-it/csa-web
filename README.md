@@ -42,7 +42,7 @@ csa-web/
 │   ├── formations/*.md          une fiche par formation (21)
 │   ├── parcours.json            familles, métiers, logiciels, textes des images
 │   ├── references.json          clients institutionnels
-│   ├── temoignages.json         vide tant que rien n'est collecté
+│   ├── temoignages.json         messages d'apprenants, jamais de nom
 │   ├── guides.json              guides pratiques en PDF et avis des lecteurs
 │   └── formateur.json           profils des formateurs
 │
@@ -119,7 +119,7 @@ déclare pas explicitement que **CSA ne fournit pas de licence**.
 | Tests | 47 / 47 |
 | Images des formations | 21 / 21, chacune différente |
 | Démonstrations interactives | 21 / 21 |
-| Témoignages | 0 collecté — section masquée en attendant |
+| Témoignages | 1, sans nom : formation Leapfrog Geo et Edge |
 | URL du formulaire | Configurée (Google Apps Script) |
 | Accord des 4 établissements de Bafoussam | À obtenir |
 

@@ -215,18 +215,23 @@ export function video(f) {
  * emplacement vide, et on ne fabrique jamais un avis.
  *
  * Options : `id` (ancre de la section), `intro` et `suite` (HTML deja
- * echappe, sous le titre et sous les cartes), `classe` de la section.
+ * echappe, sous le titre et sous les cartes), `classe` de la section,
+ * `liens` (la formation suivie mene a sa page ; depuis la racine du site).
  */
 export function temoignages(liste, titre = "Ils l'ont suivie", options = {}) {
-  const { id = '', intro = '', suite = '', classe = 'section section-pale' } = options;
+  const {
+    id = '', intro = '', suite = '', classe = 'section section-pale', liens = false,
+  } = options;
   if (!liste?.length) return '';
 
   const cartes = chaque(liste, (t) => `
-        <figure class="avis rev">
+        <figure class="avis rev${t.formation ? ' avis-cours' : ''}">
           <blockquote>${enligne(t.texte)}</blockquote>
           <figcaption>
-            <span class="avis-pastille" aria-hidden="true">${esc(t.initiales)}</span>
-            <span><strong>${esc(t.auteur)}</strong><small>${esc(t.role)}</small></span>
+            <span class="avis-pastille" aria-hidden="true">${t.initiales ? esc(t.initiales) : icone('formation')}</span>
+            <span><strong>${esc(t.auteur)}</strong><small>${t.formation && liens
+    ? `<a href="formations/${esc(t.formation)}.html">${esc(t.role)}</a>`
+    : esc(t.role)}</small></span>
           </figcaption>
         </figure>`);
 
@@ -235,7 +240,7 @@ export function temoignages(liste, titre = "Ils l'ont suivie", options = {}) {
     <div class="conteneur">
       <h2 class="section-titre">${esc(titre)}</h2>${intro ? `
       <p class="section-intro">${intro}</p>` : ''}
-      <div class="avis-mur">${cartes}
+      <div class="avis-mur${liste.length === 1 ? ' avis-seul' : ''}">${cartes}
       </div>${suite}
     </div>
   </section>`;

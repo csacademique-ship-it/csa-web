@@ -191,7 +191,9 @@ export function controles(contenu) {
       + sansAccord.map((r) => `        - ${r.nom}`).join('\n'));
   }
 
-  if (!temoignages.length) {
+  if (temoignages.length) {
+    ok.push(`${temoignages.length} temoignage(s) d'apprenant, sans nom`);
+  } else {
     alertes.push('AUCUN temoignage collecte -> section masquee');
   }
 
